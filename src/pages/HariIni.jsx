@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { SUBTES, soalHarian, tanggalHariIni } from '../lib/generator.js'
+import { SUBTES, soalHarian } from '../lib/generator.js'
+import { tanggalHariIni } from '../lib/seed.js'
 import {
   muatStreak, simpanStreak, stateAwal, centang, ringkasan,
   bisaFreeze, pakaiFreeze, hariLengkap,
@@ -17,7 +18,7 @@ export default function HariIni() {
   const [jawaban, setJawaban] = useState({})
   const [pesan, setPesan] = useState(null)
 
-  const daftar = useMemo(() => soalHarian(aktif, hariIni), [aktif, hariIni])
+  const daftar = useMemo(() => soalHarian(hariIni, 15, aktif), [aktif, hariIni])
 
   useEffect(() => { simpanStreak(streak) }, [streak])
 
