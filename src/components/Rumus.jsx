@@ -1,7 +1,6 @@
 import katex from 'katex'
 
-const POLA_RUMUS =
-  /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$/g
+const POLA_RUMUS = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$/g
 
 function render(isi, displayMode) {
   try {
