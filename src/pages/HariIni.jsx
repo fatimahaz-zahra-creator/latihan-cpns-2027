@@ -18,7 +18,7 @@ export default function HariIni() {
   const [jawaban, setJawaban] = useState({})
   const [pesan, setPesan] = useState(null)
 
-  const daftar = useMemo(() => soalHarian(hariIni, 15, aktif), [aktif, hariIni])
+  const daftar = useMemo(() => soalHarian(hariIni, 3, aktif), [aktif, hariIni])
 
   useEffect(() => { simpanStreak(streak) }, [streak])
 
