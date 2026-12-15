@@ -33,7 +33,7 @@ export const bankSKB = [
     id: 'skb-004',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Rasio ketergantungan (dependency ratio) dihitung dengan rumus...',
+    soal: 'Rasio ketergantungan (dependency ratio) penduduk usia tidak produktif terhadap penduduk usia produktif dihitung dengan rumus...',
     opsi: [
       '\\(\\dfrac{P_{0-14} + P_{65+}}{P_{15-64}} \\times 100\\)',
       '\\(\\dfrac{P_{15-64}}{P_{0-14} + P_{65+}} \\times 100\\)',
@@ -85,7 +85,7 @@ export const bankSKB = [
     ],
     jawaban: 1,
     pembahasan:
-      'Aturan keputusan: tolak \\(H_0\\) jika \\(p \\le \\alpha\\). Di sini \\(p = 0,03 \\le 0,05 = \\alpha\\), sehingga \\(H_0\\) ditolak. Opsi A salah karena arah aturannya terbalik, opsi C salah karena \\(p\\) justru lebih kecil dari \\(\\alpha\\), opsi D keliru secara konsep (kita tidak "menerima \\(H_1\\)", hanya menolak \\(H_0\\)), dan opsi E salah karena keputusan uji sudah ditentukan oleh \\(p\\)-value dan \\(\\alpha\\), bukan ukuran sampel.',
+      'Aturan keputusan: tolak \\(H_0\\) jika \\(p \\le \\alpha\\). Di sini \\(p = 0,03 \\le 0,05 = \\alpha\\), sehingga \\(H_0\\) ditolak. Opsi A salah karena arah aturannya terbalik, opsi C salah karena \\(p\\) justru lebih kecil dari \\(\\alpha\\), opsi D keliru secara konsep (kita tidak *menerima* \\(H_1\\), hanya menolak \\(H_0\\)), dan opsi E salah karena keputusan uji sudah ditentukan oleh \\(p\\)-value dan \\(\\alpha\\), bukan ukuran sampel.',
   },
   {
     id: 'skb-008',
@@ -487,7 +487,7 @@ export const bankSKB = [
     opsi: ['8%', '9%', '10%', '11%', '80%'],
     jawaban: 2,
     pembahasan:
-      '\\[r = \\frac{P_t - P_0}{P_0} \\times 100\\% = \\frac{880{.}000 - 800{.}000}{800{.}000} \\times 100\\% = 10\\%\\]',
+      '\\[r = \\frac{P_t - P_0}{P_0} \\times 100\\% = \\frac{880.000 - 800.000}{800.000} \\times 100\\% = 10\\%\\]',
   },
   {
     id: 'skb-038',
@@ -525,11 +525,11 @@ export const bankSKB = [
     id: 'skb-040',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Rasio ketergantungan suatu wilayah dengan penduduk usia \\(0-14\\) tahun 600.000, usia \\(15-64\\) tahun 1.200.000, dan usia \\(65+\\) 200.000 adalah...',
+    soal: 'Rasio ketergantungan suatu wilayah dengan penduduk usia \\(0-14\\) tahun 600.000, usia \\(15-64\\) tahun 1.200.000, dan usia \\(65+\\) tahun 200.000 adalah...',
     opsi: ['16,67', '50,00', '66,67', '75,00', '150,00'],
     jawaban: 2,
     pembahasan:
-      '\\[DR = \\frac{600{.}000 + 200{.}000}{1{.}200{.}000} \\times 100 = \\frac{800{.}000}{1{.}200{.}000} \\times 100 \\approx 66,67\\] Artinya setiap 100 penduduk produktif menanggung sekitar 67 penduduk tidak produktif.',
+      '\\[DR = \\frac{P_{0-14} + P_{65+}}{P_{15-64}} \\times 100 = \\frac{600.000 + 200.000}{1.200.000} \\times 100 = \\frac{800.000}{1.200.000} \\times 100 \\approx 66,67\\] Artinya setiap 100 penduduk produktif menanggung sekitar 67 penduduk tidak produktif. Pengecoh 50,00 muncul jika hanya kelompok \\(0-14\\) yang dihitung, dan 150,00 jika pembilang dan penyebut tertukar.',
   },
   {
     id: 'skb-041',
@@ -545,7 +545,7 @@ export const bankSKB = [
     ],
     jawaban: 1,
     pembahasan:
-      'Karena \\(p = 0,12 > 0,05 = \\alpha\\), \\(H_0\\) **gagal ditolak** — bukan berarti \\(H_0\\) terbukti benar. Bukti sampel belum cukup kuat untuk menolaknya.',
+      'Karena \\(p = 0,12 > 0,05 = \\alpha\\), \\(H_0\\) **gagal ditolak** — bukan berarti \\(H_0\\) terbukti benar. Bukti sampel belum cukup kuat untuk menolaknya. Aturannya: tolak \\(H_0\\) hanya jika \\(p < \\alpha\\).',
   },
   {
     id: 'skb-042',
@@ -555,7 +555,7 @@ export const bankSKB = [
     opsi: ['Varians', 'Simpangan baku', 'Koefisien variasi', 'Jangkauan antarkuartil', 'Varians sampel'],
     jawaban: 1,
     pembahasan:
-      '**Simpangan baku** adalah akar varians, sehingga satuannya sama dengan data (misalnya cm atau rupiah). Varians bersatuan kuadrat, sedangkan koefisien variasi tidak bersatuan karena berupa persentase.',
+      '**Simpangan baku** adalah akar varians, sehingga satuannya sama dengan data (misalnya cm atau rupiah): \\(s = \\sqrt{s^2}\\). Varians bersatuan kuadrat, sedangkan koefisien variasi tidak bersatuan karena berupa persentase: \\(CV = \\frac{s}{\\bar{x}} \\times 100\\%\\).',
   },
   {
     id: 'skb-043',
@@ -655,16 +655,16 @@ export const bankSKB = [
     opsi: ['60', '65', '70', '75', 'Tidak ada modus'],
     jawaban: 1,
     pembahasan:
-      'Modus adalah nilai yang paling sering muncul. Nilai 65 muncul tiga kali, lebih sering daripada nilai lain (60, 70, 75, dan 80 masing-masing sekali). Jadi modusnya **65**.',
+      'Modus adalah nilai dengan frekuensi tertinggi. Nilai 65 muncul tiga kali, sedangkan 60, 70, 75, dan 80 masing-masing sekali. Jadi modusnya **65**.',
   },
   {
     id: 'skb-050',
     subtes: 'skb',
     aspek: 'Statistik Dasar',
-    soal: 'Data pengeluaran harian (ribu rupiah): 20, 25, 25, 30, 35, 40, 45, 50. Nilai kuartil pertama \\((Q_1)\\) dan kuartil ketiga \\((Q_3)\\) berturut-turut adalah...',
+    soal: 'Data pengeluaran harian (ribu rupiah): 20, 25, 25, 30, 35, 40, 45, 50. Nilai \\(Q_1\\) dan \\(Q_3\\) berturut-turut adalah...',
     opsi: ['25 dan 40', '25 dan 42,5', '30 dan 40', '30 dan 45', '25 dan 45'],
     jawaban: 1,
     pembahasan:
-      'Data sudah terurut dengan \\(n = 8\\). Median \\((Q_2)\\) adalah rata-rata data ke-4 dan ke-5: \\(\\frac{30+35}{2} = 32,5\\). Setengah bawah (20, 25, 25, 30) memberi \\(Q_1 = \\frac{25+25}{2} = 25\\), dan setengah atas (35, 40, 45, 50) memberi \\(Q_3 = \\frac{40+45}{2} = 42,5\\).',
+      'Data terurut dengan \\(n = 8\\). Median: \\(Q_2 = \\frac{30+35}{2} = 32,5\\). Setengah bawah (20, 25, 25, 30) memberi \\(Q_1 = \\frac{25+25}{2} = 25\\), dan setengah atas (35, 40, 45, 50) memberi \\(Q_3 = \\frac{40+45}{2} = 42,5\\).',
   },
 ]
