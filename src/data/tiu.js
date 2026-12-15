@@ -168,10 +168,10 @@ export const bankTIU = [
     id: 'tiu-016',
     subtes: 'tiu',
     aspek: 'Analitis',
-    soal: `Lima desa dikunjungi berurutan Senin–Jumat. Desa M dikunjungi sebelum K. Desa N dikunjungi tepat setelah K. Desa O dikunjungi hari Senin. Desa mana yang dikunjungi hari Jumat?`,
+    soal: `Lima desa dikunjungi berurutan Senin–Jumat. Desa M dikunjungi sebelum K. Desa N dikunjungi tepat setelah K. Desa O dikunjungi hari Senin. Desa P dikunjungi sebelum M. Desa mana yang dikunjungi hari Jumat?`,
     opsi: ['K', 'M', 'N', 'P', 'Tidak dapat ditentukan'],
     jawaban: 2,
-    pembahasan: `O di Senin. Sisa hari untuk M, K, N, P dengan syarat M sebelum K dan N tepat setelah K. Satu-satunya susunan yang memenuhi: O, M, P, K, N. Jadi hari Jumat ditempati **N**.`,
+    pembahasan: `O di Senin. Syarat: P sebelum M, M sebelum K, dan N tepat setelah K. Urutan yang memenuhi hanya O, P, M, K, N. Jadi hari Jumat ditempati **N**.`,
   },
   {
     id: 'tiu-017',
@@ -258,7 +258,7 @@ export const bankTIU = [
     soal: `Harga 3 buku dan 2 pulpen adalah Rp 46.000. Harga 1 buku Rp 2.000 lebih mahal dari 2 pulpen. Harga 1 buku adalah...`,
     opsi: ['Rp 10.000', 'Rp 11.000', 'Rp 12.000', 'Rp 13.000', 'Rp 14.000'],
     jawaban: 2,
-    pembahasan: `Misal buku \\(b\\), pulpen \\(p\\). \\(3b + 2p = 46.000\\) dan \\(b = 2p + 2.000\\). Substitusi: \\(6p + 6.000 + 2p = 46.000\\), \\(8p = 40.000\\), \\(p = 5.000\\). Maka \\(b = 12.000\\).`,
+    pembahasan: `Misal buku \\(b\\), pulpen \\(p\\). \\(3b + 2p = 46.000\\) dan \\(b = 2p + 2.000\\). Substitusi: \\(3(2p + 2.000) + 2p = 46.000\\), \\(8p + 6.000 = 46.000\\), \\(8p = 40.000\\), \\(p = 5.000\\). Maka \\(b = 2(5.000) + 2.000 = 12.000\\).`,
   },
   {
     id: 'tiu-026',
@@ -307,68 +307,55 @@ export const bankTIU = [
     jawaban: 1,
     pembahasan: `Pola bergantian: urutan ganjil berisi lingkaran kosong, urutan genap berisi lingkaran penuh. Urutan ke-10 adalah **●**.`,
   },
-  // TIU 31–35 — numerik & verbal. Rumus pakai \( \) agar dibaca Rumus.jsx.
-{
-  id: 'tiu-31',
-  subtes: 'TIU',
-  nomor: 31,
-  soal: 'Nilai dari \\(15\\% \\times 240 + \\sqrt{81}\\) adalah...',
-  pilihan: ['36', '39', '42', '45', '48'],
-  jawaban: 3,
-  pembahasan:
-    '\\(15\\% \\times 240 = 0{,}15 \\times 240 = 36\\). ' +
-    '\\(\\sqrt{81} = 9\\). ' +
-    'Jadi \\(36 + 9 = 45\\).',
-},
-{
-  id: 'tiu-32',
-  subtes: 'TIU',
-  nomor: 32,
-  soal: 'Jika \\(a = 2^{5}\\) dan \\(b = 5^{2}\\), maka...',
-  pilihan: ['\\(a > b\\)', '\\(a < b\\)', '\\(a = b\\)', '\\(a = 2b\\)', '\\(a = b^{2}\\)'],
-  jawaban: 0,
-  pembahasan:
-    '\\(a = 2^{5} = 32\\) dan \\(b = 5^{2} = 25\\). ' +
-    'Karena \\(32 > 25\\), maka \\(a > b\\).',
-},
-{
-  id: 'tiu-33',
-  subtes: 'TIU',
-  nomor: 33,
-  soal: 'Perbandingan jumlah penduduk kota A dan kota B adalah \\(3 : 5\\). Jika jumlah penduduk kota B 45.000 jiwa, jumlah penduduk kota A adalah...',
-  pilihan: ['21.000 jiwa', '24.000 jiwa', '27.000 jiwa', '30.000 jiwa', '33.000 jiwa'],
-  jawaban: 2,
-  pembahasan:
-    'Satu bagian perbandingan \\(= \\dfrac{45.000}{5} = 9.000\\). ' +
-    'Penduduk kota A \\(= 3 \\times 9.000 = 27.000\\) jiwa.',
-},
-{
-  id: 'tiu-34',
-  subtes: 'TIU',
-  nomor: 34,
-  soal: 'Diketahui deret bilangan: 3, 6, 11, 18, 27, ... Suku berikutnya adalah...',
-  pilihan: ['36', '38', '40', '42', '44'],
-  jawaban: 1,
-  pembahasan:
-    'Selisih antarsuku: \\(3, 5, 7, 9, \\ldots\\) (bertambah 2). ' +
-    'Selisih berikutnya \\(11\\), sehingga suku berikutnya \\(= 27 + 11 = 38\\).',
-},
-{
-  id: 'tiu-35',
-  subtes: 'TIU',
-  nomor: 35,
-  soal: 'Semua pegawai BPS wajib memahami statistik. Beberapa pegawai BPS bertugas di lapangan. Kesimpulan yang tepat adalah...',
-  pilihan: [
-    'Semua pegawai lapangan memahami statistik',
-    'Beberapa pegawai yang bertugas di lapangan memahami statistik',
-    'Semua yang memahami statistik bertugas di lapangan',
-    'Tidak ada pegawai lapangan yang memahami statistik',
-    'Semua pegawai BPS bertugas di lapangan',
-  ],
-  jawaban: 1,
-  pembahasan:
-    'Karena semua pegawai BPS memahami statistik, dan sebagian di antaranya bertugas di lapangan, ' +
-    'maka sebagian pegawai lapangan itu pasti memahami statistik. ' +
-    'Pilihan lain melampaui informasi yang diberikan.',
-},
-]
+  {
+    id: 'tiu-031',
+    subtes: 'tiu',
+    aspek: 'Berhitung',
+    soal: `Nilai dari \\(2\\dfrac{1}{4} \\times \\dfrac{4}{9} + \\sqrt{25}\\) adalah...`,
+    opsi: ['6', '7', '8', '9', '10'],
+    jawaban: 0,
+    pembahasan: `\\(2\\dfrac{1}{4} = \\dfrac{9}{4}\\). Maka \\(\\dfrac{9}{4} \\times \\dfrac{4}{9} = 1\\). Jadi \\(1 + 5 = 6\\).`,
+  },
+  {
+    id: 'tiu-032',
+    subtes: 'tiu',
+    aspek: 'Perbandingan Kuantitatif',
+    soal: `Jika \\(x = 3^4\\) dan \\(y = 4^3\\), maka...`,
+    opsi: ['\\(x > y\\)', '\\(x < y\\)', '\\(x = y\\)', '\\(x = 2y\\)', 'Hubungan tidak dapat ditentukan'],
+    jawaban: 0,
+    pembahasan: `\\(x = 81\\) dan \\(y = 64\\). Karena \\(81 > 64\\), maka \\(x > y\\).`,
+  },
+  {
+    id: 'tiu-033',
+    subtes: 'tiu',
+    aspek: 'Perbandingan Kuantitatif',
+    soal: `Perbandingan jumlah penduduk kota A dan kota B adalah \\(3 : 5\\). Jika jumlah penduduk kota B 45.000 jiwa, jumlah penduduk kota A adalah...`,
+    opsi: ['21.000 jiwa', '24.000 jiwa', '27.000 jiwa', '30.000 jiwa', '33.000 jiwa'],
+    jawaban: 2,
+    pembahasan: `Satu bagian perbandingan \\(= \\dfrac{45.000}{5} = 9.000\\). Penduduk kota A \\(= 3 \\times 9.000 = 27.000\\) jiwa.`,
+  },
+  {
+    id: 'tiu-034',
+    subtes: 'tiu',
+    aspek: 'Deret',
+    soal: `Lanjutkan deret: 5, 7, 12, 20, 31, ...`,
+    opsi: ['43', '45', '47', '49', '51'],
+    jawaban: 1,
+    pembahasan: `Selisihnya \\(2, 5, 8, 11, \\ldots\\) — bertambah 3 tiap langkah. Selisih berikutnya 14, sehingga \\(31 + 14 = 45\\).`,
+  },
+  {
+    id: 'tiu-035',
+    subtes: 'tiu',
+    aspek: 'Silogisme',
+    soal: `Jika laporan disetujui, maka data sudah diverifikasi. Data belum diverifikasi. Kesimpulan yang tepat...`,
+    opsi: [
+      'Laporan disetujui',
+      'Laporan tidak disetujui',
+      'Data sudah diverifikasi',
+      'Laporan mungkin disetujui',
+      'Tidak dapat disimpulkan',
+    ],
+    jawaban: 1,
+    pembahasan: `Modus tollens: \\(p \\Rightarrow q\\) dan \\(\\lnot q\\), maka \\(\\lnot p\\). Karena data belum diverifikasi, **laporan tidak disetujui**.`,
+  },
+];
