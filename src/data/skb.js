@@ -27,7 +27,7 @@ export const bankSKB = [
     opsi: ['0,001', '0,01', '0,1', '0,5', '1'],
     jawaban: 2,
     pembahasan:
-      'Pada pengambilan acak sederhana, setiap anggota populasi punya peluang sama: \\[\\frac{n}{N} = \\frac{100}{1000} = 0{,}1\\]',
+      'Pada pengambilan acak sederhana, setiap anggota populasi punya peluang sama: \\[\\frac{n}{N} = \\frac{100}{1000} = 0,1\\]',
   },
   {
     id: 'skb-004',
@@ -75,23 +75,23 @@ export const bankSKB = [
     id: 'skb-007',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Sebuah uji t dua sampel independen menghasilkan \\(p\\)-value \\(0{,}03\\) pada taraf signifikansi \\(\\alpha = 0{,}05\\). Kesimpulan yang tepat adalah...',
+    soal: 'Sebuah uji t dua sampel independen menghasilkan \\(p\\)-value \\(0,03\\) pada taraf signifikansi \\(\\alpha = 0,05\\). Kesimpulan yang tepat adalah...',
     opsi: [
       'Terima \\(H_0\\) karena \\(p < \\alpha\\)',
       'Tolak \\(H_0\\) karena \\(p < \\alpha\\)',
       'Tolak \\(H_0\\) karena \\(p > \\alpha\\)',
-      'Terima \\(H_1\\) karena \\(p = 0{,}03\\)',
+      'Terima \\(H_1\\) karena \\(p = 0,03\\)',
       'Tidak dapat disimpulkan tanpa mengetahui ukuran sampel',
     ],
     jawaban: 1,
     pembahasan:
-      'Aturan keputusan: tolak \\(H_0\\) jika \\(p \\le \\alpha\\). Di sini \\(p = 0{,}03 \\le 0{,}05 = \\alpha\\), sehingga \\(H_0\\) ditolak. Opsi A salah karena arah aturannya terbalik, opsi C salah karena \\(p\\) justru lebih kecil dari \\(\\alpha\\), opsi D keliru secara konsep (kita tidak "menerima \\(H_1\\)", hanya menolak \\(H_0\\)), dan opsi E salah karena keputusan uji sudah ditentukan oleh \\(p\\)-value dan \\(\\alpha\\), bukan ukuran sampel.',
+      'Aturan keputusan: tolak \\(H_0\\) jika \\(p \\le \\alpha\\). Di sini \\(p = 0,03 \\le 0,05 = \\alpha\\), sehingga \\(H_0\\) ditolak. Opsi A salah karena arah aturannya terbalik, opsi C salah karena \\(p\\) justru lebih kecil dari \\(\\alpha\\), opsi D keliru secara konsep (kita tidak "menerima \\(H_1\\)", hanya menolak \\(H_0\\)), dan opsi E salah karena keputusan uji sudah ditentukan oleh \\(p\\)-value dan \\(\\alpha\\), bukan ukuran sampel.',
   },
   {
     id: 'skb-008',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Pada uji hipotesis dengan \\(\\alpha = 0{,}05\\), kesalahan Tipe I terjadi ketika...',
+    soal: 'Pada uji hipotesis dengan \\(\\alpha = 0,05\\), kesalahan Tipe I terjadi ketika...',
     opsi: [
       'Menolak \\(H_0\\) padahal \\(H_0\\) benar',
       'Menerima \\(H_0\\) padahal \\(H_0\\) salah',
@@ -189,7 +189,7 @@ export const bankSKB = [
     id: 'skb-016',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Nilai koefisien korelasi \\(r = -0{,}85\\) menunjukkan...',
+    soal: 'Nilai koefisien korelasi \\(r = -0,85\\) menunjukkan...',
     opsi: [
       'Hubungan positif sangat kuat',
       'Hubungan negatif sangat kuat',
@@ -199,7 +199,7 @@ export const bankSKB = [
     ],
     jawaban: 1,
     pembahasan:
-      'Tanda negatif menunjukkan arah hubungan berlawanan, dan \\(|r| = 0{,}85\\) mendekati 1 sehingga kekuatannya sangat kuat. Kekuatan ditentukan oleh \\(|r|\\), bukan oleh tandanya.',
+      'Tanda negatif menunjukkan arah hubungan berlawanan, dan \\(|r| = 0,85\\) mendekati 1 sehingga kekuatannya sangat kuat. Kekuatan ditentukan oleh \\(|r|\\), bukan oleh tandanya.',
   },
   {
     id: 'skb-017',
@@ -209,7 +209,7 @@ export const bankSKB = [
     opsi: ['9,86 dan 5', '9,86 dan 6', '11,00 dan 5', '5,00 dan 9,86', '9,86 dan 7'],
     jawaban: 0,
     pembahasan:
-      'Jumlah \\(= 3+4+4+5+6+7+40 = 69\\), sehingga rata-rata \\(= \\frac{69}{7} \\approx 9{,}86\\). Data sudah terurut dengan \\(n = 7\\), median adalah data ke-4 yaitu **5**. Nilai 40 adalah outlier: rata-rata tertarik naik hampir dua kali lipat, sedangkan median tetap 5.',
+      'Jumlah \\(= 3+4+4+5+6+7+40 = 69\\), sehingga rata-rata \\(= \\frac{69}{7} \\approx 9,86\\). Data sudah terurut dengan \\(n = 7\\), median adalah data ke-4 yaitu **5**. Nilai 40 adalah outlier: rata-rata tertarik naik hampir dua kali lipat, sedangkan median tetap 5.',
   },
   {
     id: 'skb-018',
@@ -367,7 +367,7 @@ export const bankSKB = [
     opsi: ['0,005', '0,05', '0,25', '0,5', '5'],
     jawaban: 1,
     pembahasan:
-      '\\[\\pi = \\frac{n}{N} = \\frac{250}{5000} = 0{,}05\\] Setiap usaha punya peluang terpilih 0,05 atau 5%, dan peluang itu sama untuk semua anggota populasi.',
+      '\\[\\pi = \\frac{n}{N} = \\frac{250}{5000} = 0,05\\] Setiap usaha punya peluang terpilih 0,05 atau 5%, dan peluang itu sama untuk semua anggota populasi.',
   },
   {
     id: 'skb-029',
@@ -461,7 +461,7 @@ export const bankSKB = [
     opsi: ['2', '2,83', '4', '8', '10'],
     jawaban: 1,
     pembahasan:
-      '\\[\\sigma = \\sqrt{\\frac{(4-8)^2+(6-8)^2+(8-8)^2+(10-8)^2+(12-8)^2}{5}} = \\sqrt{\\frac{16+4+0+4+16}{5}} = \\sqrt{8} \\approx 2{,}83\\] Jika dianggap sampel, pembaginya \\(n-1 = 4\\) sehingga \\(s = \\sqrt{10} \\approx 3{,}16\\).',
+      '\\[\\sigma = \\sqrt{\\frac{(4-8)^2+(6-8)^2+(8-8)^2+(10-8)^2+(12-8)^2}{5}} = \\sqrt{\\frac{16+4+0+4+16}{5}} = \\sqrt{8} \\approx 2,83\\] Jika dianggap sampel, pembaginya \\(n-1 = 4\\) sehingga \\(s = \\sqrt{10} \\approx 3,16\\).',
   },
   {
     id: 'skb-036',
@@ -526,18 +526,18 @@ export const bankSKB = [
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
     soal: 'Rasio ketergantungan suatu wilayah dengan penduduk usia \\(0-14\\) tahun 600.000, usia \\(15-64\\) tahun 1.200.000, dan usia \\(65+\\) 200.000 adalah...',
-    opsi: ['16{,}67', '50{,}00', '66{,}67', '75{,}00', '150{,}00'],
+    opsi: ['16,67', '50,00', '66,67', '75,00', '150,00'],
     jawaban: 2,
     pembahasan:
-      '\\[DR = \\frac{600{.}000 + 200{.}000}{1{.}200{.}000} \\times 100 = \\frac{800{.}000}{1{.}200{.}000} \\times 100 \\approx 66{,}67\\] Artinya setiap 100 penduduk produktif menanggung sekitar 67 penduduk tidak produktif.',
+      '\\[DR = \\frac{600{.}000 + 200{.}000}{1{.}200{.}000} \\times 100 = \\frac{800{.}000}{1{.}200{.}000} \\times 100 \\approx 66,67\\] Artinya setiap 100 penduduk produktif menanggung sekitar 67 penduduk tidak produktif.',
   },
   {
     id: 'skb-041',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
-    soal: 'Jika \\(p\\)-value suatu uji adalah \\(0{,}12\\) pada \\(\\alpha = 0{,}05\\), kesimpulan yang tepat adalah...',
+    soal: 'Jika \\(p\\)-value suatu uji adalah \\(0,12\\) pada \\(\\alpha = 0,05\\), kesimpulan yang tepat adalah...',
     opsi: [
-      'Tolak \\(H_0\\) karena \\(p < 0{,}05\\)',
+      'Tolak \\(H_0\\) karena \\(p < 0,05\\)',
       'Gagal menolak \\(H_0\\) karena \\(p > \\alpha\\)',
       'Terima \\(H_0\\) sebagai kebenaran pasti',
       'Tolak \\(H_1\\) karena \\(p\\) kecil',
@@ -545,7 +545,7 @@ export const bankSKB = [
     ],
     jawaban: 1,
     pembahasan:
-      'Karena \\(p = 0{,}12 > 0{,}05 = \\alpha\\), \\(H_0\\) **gagal ditolak** — bukan berarti \\(H_0\\) terbukti benar. Bukti sampel belum cukup kuat untuk menolaknya.',
+      'Karena \\(p = 0,12 > 0,05 = \\alpha\\), \\(H_0\\) **gagal ditolak** — bukan berarti \\(H_0\\) terbukti benar. Bukti sampel belum cukup kuat untuk menolaknya.',
   },
   {
     id: 'skb-042',
@@ -662,9 +662,9 @@ export const bankSKB = [
     subtes: 'skb',
     aspek: 'Statistik Dasar',
     soal: 'Data pengeluaran harian (ribu rupiah): 20, 25, 25, 30, 35, 40, 45, 50. Nilai kuartil pertama \\((Q_1)\\) dan kuartil ketiga \\((Q_3)\\) berturut-turut adalah...',
-    opsi: ['25 dan 40', '25 dan 42{,}5', '30 dan 40', '30 dan 45', '25 dan 45'],
+    opsi: ['25 dan 40', '25 dan 42,5', '30 dan 40', '30 dan 45', '25 dan 45'],
     jawaban: 1,
     pembahasan:
-      'Data sudah terurut dengan \\(n = 8\\). Median \\((Q_2)\\) adalah rata-rata data ke-4 dan ke-5: \\(\\frac{30+35}{2} = 32{,}5\\). Setengah bawah (20, 25, 25, 30) memberi \\(Q_1 = \\frac{25+25}{2} = 25\\), dan setengah atas (35, 40, 45, 50) memberi \\(Q_3 = \\frac{40+45}{2} = 42{,}5\\).',
+      'Data sudah terurut dengan \\(n = 8\\). Median \\((Q_2)\\) adalah rata-rata data ke-4 dan ke-5: \\(\\frac{30+35}{2} = 32,5\\). Setengah bawah (20, 25, 25, 30) memberi \\(Q_1 = \\frac{25+25}{2} = 25\\), dan setengah atas (35, 40, 45, 50) memberi \\(Q_3 = \\frac{40+45}{2} = 42,5\\).',
   },
 ]
