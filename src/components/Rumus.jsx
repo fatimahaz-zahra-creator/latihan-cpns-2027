@@ -1,7 +1,8 @@
 // Renderer rumus ringan tanpa dependensi eksternal.
 // Mendukung: \( ... \) inline, \[ ... \] display, $...$ inline,
 // \dfrac/\frac/\tfrac, \sqrt, pangkat, indeks, \times \div \pm, \leq \geq \neq,
-// \Rightarrow \lnot \ldots \%, \text/\mathrm/\operatorname, dan **tebal**.
+// \Rightarrow \lnot \ldots \%, \text/\mathrm/\operatorname, **tebal**,
+// huruf Yunani, dan aksen \hat \bar \vec \tilde \dot.
 
 const PECAH = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$/g
 
@@ -25,6 +26,7 @@ const SIMBOL = {
   '\\times': '×',
   '\\div': '÷',
   '\\pm': '±',
+  '\\mp': '∓',
   '\\leq': '≤',
   '\\le': '≤',
   '\\geq': '≥',
@@ -32,8 +34,12 @@ const SIMBOL = {
   '\\neq': '≠',
   '\\ne': '≠',
   '\\approx': '≈',
+  '\\equiv': '≡',
   '\\Rightarrow': '⇒',
+  '\\Leftarrow': '⇐',
+  '\\Leftrightarrow': '⇔',
   '\\rightarrow': '→',
+  '\\leftarrow': '←',
   '\\to': '→',
   '\\lnot': '¬',
   '\\neg': '¬',
@@ -42,18 +48,76 @@ const SIMBOL = {
   '\\ldots': '…',
   '\\dots': '…',
   '\\cdot': '·',
+  '\\infty': '∞',
+  '\\sum': '∑',
+  '\\prod': '∏',
+  '\\in': '∈',
+  '\\notin': '∉',
+  '\\subset': '⊂',
+  '\\cup': '∪',
+  '\\cap': '∩',
+  '\\forall': '∀',
+  '\\exists': '∃',
+  '\\partial': '∂',
   '\\%': '%',
   '\\{': '{',
   '\\}': '}',
   '\\,': ' ',
   '\\;': ' ',
   '\\ ': ' ',
+  '\\!': '',
+  // Huruf Yunani
+  '\\alpha': 'α',
+  '\\beta': 'β',
+  '\\gamma': 'γ',
+  '\\delta': 'δ',
+  '\\epsilon': 'ε',
+  '\\varepsilon': 'ε',
+  '\\zeta': 'ζ',
+  '\\eta': 'η',
+  '\\theta': 'θ',
+  '\\iota': 'ι',
+  '\\kappa': 'κ',
+  '\\lambda': 'λ',
+  '\\mu': 'μ',
+  '\\nu': 'ν',
+  '\\xi': 'ξ',
+  '\\pi': 'π',
+  '\\rho': 'ρ',
+  '\\sigma': 'σ',
+  '\\tau': 'τ',
+  '\\upsilon': 'υ',
+  '\\phi': 'φ',
+  '\\varphi': 'φ',
+  '\\chi': 'χ',
+  '\\psi': 'ψ',
+  '\\omega': 'ω',
+  '\\Gamma': 'Γ',
+  '\\Delta': 'Δ',
+  '\\Theta': 'Θ',
+  '\\Lambda': 'Λ',
+  '\\Xi': 'Ξ',
+  '\\Pi': 'Π',
+  '\\Sigma': 'Σ',
+  '\\Phi': 'Φ',
+  '\\Psi': 'Ψ',
+  '\\Omega': 'Ω',
 }
 
 // Perintah yang isinya cuma teks biasa: \text{...}, \mathrm{...}, \operatorname{...}
-const TEKS_PERINTAH = /^\\(?:text|mathrm|operatorname|mathbf|textbf)\b/
+const TEKS_PERINTAH = /^\\(?:text|mathrm|operatorname|mathbf|textbf|textit|mathit)\b/
 
-// Pecah isi rumus jadi token: {t:'teks'|'frac'|'sqrt'|'sup'|'sub', ...}
+// Aksen: \hat{y} -> y dengan topi di atasnya
+const AKSEN = {
+  '\\hat': '\u0302',
+  '\\bar': '\u0304',
+  '\\vec': '\u20D7',
+  '\\tilde': '\u0303',
+  '\\dot': '\u0307',
+  '\\ddot': '\u0308',
+}
+
+// Pecah isi rumus jadi token: {t:'teks'|'frac'|'sqrt'|'sup'|'sub'|'aksen', ...}
 function token(isi) {
   const out = []
   let i = 0
@@ -98,13 +162,34 @@ function token(isi) {
       continue
     }
 
-    // \sqrt{...}
+    // \sqrt{...} atau \sqrt[n]{...}
     if (sisa.startsWith('\\sqrt')) {
       flush()
       i += 5
       while (isi[i] === ' ') i += 1
+      let akar = null
+      if (isi[i] === '[') {
+        const tutup = isi.indexOf(']', i)
+        if (tutup !== -1) {
+          akar = isi.slice(i + 1, tutup)
+          i = tutup + 1
+          while (isi[i] === ' ') i += 1
+        }
+      }
       const dalam = ambilGrup()
-      out.push({ t: 'sqrt', v: dalam })
+      out.push({ t: 'sqrt', v: dalam, akar })
+      continue
+    }
+
+    // Aksen: \hat{y}, \bar{x}, \vec{v}, ...
+    const mAksen = sisa.match(/^\\(?:hat|bar|vec|tilde|dot|ddot)\b/)
+    if (mAksen) {
+      flush()
+      const tanda = AKSEN[mAksen[0]]
+      i += mAksen[0].length
+      while (isi[i] === ' ') i += 1
+      const v = ambilGrup()
+      out.push({ t: 'aksen', v, tanda })
       continue
     }
 
@@ -133,7 +218,8 @@ function token(isi) {
       const mSim = sisa.match(/^\\[a-zA-Z]+/)
       if (mSim) {
         const kunci = mSim[0]
-        buf += SIMBOL[kunci] !== undefined ? SIMBOL[kunci] : kunci.slice(1)
+        // Simbol dikenal -> ganti; perintah tak dikenal -> biarkan utuh
+        buf += SIMBOL[kunci] !== undefined ? SIMBOL[kunci] : kunci
         i += kunci.length
         continue
       }
@@ -144,7 +230,9 @@ function token(isi) {
         i += 2
         continue
       }
-      i += 1
+      // backslash tunggal yang tidak dikenal: tampilkan apa adanya
+      buf += kunci2
+      i += 2
       continue
     }
 
@@ -163,9 +251,25 @@ function Isi({ isi }) {
         if (b.t === 'teks') return <span key={i}>{b.v}</span>
         if (b.t === 'sup') return <sup key={i}><Isi isi={b.v} /></sup>
         if (b.t === 'sub') return <sub key={i}><Isi isi={b.v} /></sub>
+        if (b.t === 'aksen') {
+          return (
+            <span key={i} style={{ position: 'relative', display: 'inline-block' }}>
+              <span style={{ position: 'absolute', top: '-0.55em', left: 0, right: 0, textAlign: 'center', fontSize: '0.75em', lineHeight: 1 }}>
+                {b.tanda === '\u0302' ? '^'
+                  : b.tanda === '\u0304' ? '‾'
+                  : b.tanda === '\u20D7' ? '→'
+                  : b.tanda === '\u0303' ? '~'
+                  : b.tanda === '\u0307' ? '˙'
+                  : '¨'}
+              </span>
+              <Isi isi={b.v} />
+            </span>
+          )
+        }
         if (b.t === 'sqrt') {
           return (
             <span key={i} style={{ whiteSpace: 'nowrap' }}>
+              {b.akar ? <sup style={{ fontSize: '0.7em' }}><Isi isi={b.akar} /></sup> : null}
               √<span style={{ borderTop: '1px solid currentColor', padding: '0 2px' }}>
                 <Isi isi={b.v} />
               </span>
