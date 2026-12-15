@@ -1,0 +1,81 @@
+/* Kartu & grid */
+.kartu {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.grid-subtes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+/* Opsi jawaban */
+.opsi {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.opsi.benar { border-color: #16a34a; background: #f0fdf4; }
+.opsi.salah { border-color: #dc2626; background: #fef2f2; }
+
+/* Rumus KaTeX jangan meluber di HP */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* Navigasi bawah */
+.nav-bawah {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 20;
+}
+
+.nav-bawah a {
+  padding: 10px 4px;
+  font-size: 11px;
+  text-align: center;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.nav-bawah a.aktif { color: #111827; font-weight: 600; }
+
+/* Beri ruang supaya konten tidak tertutup nav */
+main { padding-bottom: 84px; }
+
+/* Tabel responsif */
+.tabel-wrap { overflow-x: auto; }
+.tabel-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabel-wrap th, .tabel-wrap td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .kartu { padding: 12px; border-radius: 12px; }
+  .opsi { font-size: 14px; padding: 10px 12px; }
+}
