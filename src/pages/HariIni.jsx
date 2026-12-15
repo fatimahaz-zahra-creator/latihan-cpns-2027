@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { SUBTES, soalHarian, tanggalHariIni, benihHarian } from '../lib/seed.js'
-import { muatStreak, simpanStreak, stateAwal, centang, ringkasan, bisaFreeze, pakaiFreeze, harilengkap } from '../lib/streak.js'
-import { catatSalah, tandaiMuncul } from '../lib/storage.js'
+import { SUBTES, soalHarian, tanggalHariIni } from '../lib/seed.js'
+import {
+  muatStreak, simpanStreak, stateAwal, centang, ringkasan,
+  bisaFreeze, pakaiFreeze, hariLengkap,
+} from '../lib/streak.js'
+import { catatSalah } from '../lib/storage.js'
 import { programKebugaran } from '../data/kebugaran.js'
-import { bankSoal } from '../data/index.js'
+import Rumus from '../components/Rumus.jsx'
 
 const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
 
@@ -27,8 +30,8 @@ export default function HariIni() {
   }
 
   function selesaikanSubtes() {
-    setStreak((s) => harilengkap(s, hariIni))
-    setPesan('Subtes selesai. Lanjut ke subtes lain?')
+    setStreak((s) => hariLengkap(s, hariIni))
+    setPesan(`Subtes ${LABEL[aktif]} selesai. Lanjut ke subtes lain?`)
   }
 
   function gunakanFreeze() {
@@ -67,7 +70,9 @@ export default function HariIni() {
           <label>
             <input type="checkbox" checked={r.tantanganSelesai} readOnly /> Tantangan kebugaran selesai
           </label>
-          <span style={{ float: 'right', color: '#6b7280' }}>{r.subtesHariIni.length}/5 subtes</span>
+          <span style={{ float: 'right', color: '#6b7280' }}>
+            {r.subtesHariIni.length}/{SUBTES.length} subtes
+          </span>
         </div>
 
         {r.faseBebas && (
@@ -79,7 +84,9 @@ export default function HariIni() {
         <div style={{ marginTop: 8, fontSize: 12, color: '#6b7280' }}>
           Freeze minggu ini: {r.freezeTersisa} tersisa
           {r.freezeTersisa > 0 && (
-            <button onClick={gunakanFreeze} style={{ marginLeft: 8, fontSize: 12 }}>Pakai freeze</button>
+            <button onClick={gunakanFreeze} style={{ marginLeft: 8, fontSize: 12 }}>
+              Pakai freeze
+            </button>
           )}
         </div>
       </div>
@@ -100,20 +107,28 @@ export default function HariIni() {
         {SUBTES.map((s) => (
           <button
             key={s}
-            onClick={() => setAktif(s)}
+            onClick={() => { setAktif(s); setJawaban({}); setPesan(null) }}
             className={s === aktif ? 'opsi benar' : 'opsi'}
-            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0 }}
+            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0, flexShrink: 0 }}
           >
             {LABEL[s]}
           </button>
         ))}
       </div>
 
+      {daftar.length === 0 && (
+        <div className="kartu" style={{ fontSize: 14, color: '#6b7280' }}>
+          Belum ada soal untuk subtes ini.
+        </div>
+      )}
+
       {daftar.map((soal, i) => {
         const dipilih = jawaban[soal.id]
         return (
           <div key={soal.id} className="kartu">
-            <div style={{ fontWeight: 600, marginBottom: 10 }}>{i + 1}. {soal.soal}</div>
+            <div style={{ fontWeight: 600, marginBottom: 10 }}>
+              {i + 1}. <Rumus teks={soal.soal} />
+            </div>
             {soal.opsi.map((o, idx) => {
               let kelas = 'opsi'
               if (dipilih !== undefined) {
@@ -121,19 +136,30 @@ export default function HariIni() {
                 else if (idx === dipilih) kelas += ' salah'
               }
               return (
-                <button key={idx} className={kelas} onClick={() => pilihJawaban(soal, idx)} disabled={dipilih !== undefined}>
-                  {o}
+                <button
+                  key={idx}
+                  className={kelas}
+                  onClick={() => pilihJawaban(soal, idx)}
+                  disabled={dipilih !== undefined}
+                >
+                  <Rumus teks={o} />
                 </button>
               )
             })}
             {dipilih !== undefined && (
-              <div style={{ fontSize: 13, color: '#374151', marginTop: 8 }}>{soal.pembahasan}</div>
+              <div style={{ fontSize: 13, color: '#374151', marginTop: 8 }}>
+                <Rumus teks={soal.pembahasan} />
+              </div>
             )}
           </div>
         )
       })}
 
-      <button className="opsi" style={{ textAlign: 'center', background: '#111827', color: '#fff' }} onClick={selesaikanSubtes}>
+      <button
+        className="opsi"
+        style={{ textAlign: 'center', background: '#111827', color: '#fff' }}
+        onClick={selesaikanSubtes}
+      >
         Selesaikan subtes {LABEL[aktif]}
       </button>
       {pesan && <div style={{ fontSize: 13, color: '#16a34a', marginTop: 8 }}>{pesan}</div>}
