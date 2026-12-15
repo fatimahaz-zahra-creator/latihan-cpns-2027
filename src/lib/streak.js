@@ -48,10 +48,12 @@ export function centang(s, tanggal, subtes) {
     baru.subtesHariIni = []
   }
   if (!baru.subtesHariIni.includes(subtes)) baru.subtesHariIni.push(subtes)
+  if (baru.subtesHariIni.length >= 4) return hariLengkap(baru, tanggal)
   return baru
 }
 
-export function harilengkap(s, tanggal) {
+
+export function hariLengkap(s, tanggal) {
   const baru = { ...s }
   if (baru.terakhir === tanggal) return baru
   baru.terakhir = tanggal
@@ -83,7 +85,7 @@ export function ringkasan(s) {
     sekarang: s.sekarang || 0,
     terpanjang: s.terpanjang || 0,
     subtesHariIni: s.tanggalSubtes === tanggalHariIni() ? s.subtesHariIni || [] : [],
-    tantanganSelesai: (s.subtesHariIni || []).length >= 5,
+    tantanganSelesai: (s.subtesHariIni || []).length >= 4,
     faseBebas: faseBebas(s),
     minggu: m,
     freezeTersisa,
