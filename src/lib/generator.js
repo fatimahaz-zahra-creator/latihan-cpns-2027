@@ -503,4 +503,5 @@ const SKB_STATISTIKA = [
             `n_A = (${strataA} / ${totalPopulasi}) × ${totalSampel} = ${sampelA} unit. ` +
             `Sisanya, strata B, mendapat ${sampelB} unit.`,
     }
-}
+  }
+  ]
