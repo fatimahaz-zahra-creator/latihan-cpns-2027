@@ -24,14 +24,3 @@ function acakDenganBenih(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
-
-export function soalHarian(subtes, tanggal, jumlah = 3) {
-  const pool = BANK.filter((s) => s.subtes === subtes)
-  const rnd = acakDenganBenih(benihHarian(tanggal + subtes))
-  const salinan = [...pool]
-  for (let i = salinan.length - 1; i > 0; i--) {
-    const j = Math.floor(rnd() * (i + 1))
-    ;[salinan[i], salinan[j]] = [salinan[j], salinan[i]]
-  }
-  return salinan.slice(0, jumlah)
-}
