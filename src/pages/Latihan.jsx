@@ -11,7 +11,7 @@ export default function Latihan() {
   const [jawaban, setJawaban] = useState({})
 
   function mulai() {
-    setDaftar(campurSoal(subtes, 10))
+    setDaftar(campurSoal(10, subtes))
     setJawaban({})
   }
 
