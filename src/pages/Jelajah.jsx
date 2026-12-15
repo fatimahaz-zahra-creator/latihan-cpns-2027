@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
-import { SUBTES, tanggalHariIni } from '../lib/seed.js'
-import { campurSoal } from '../lib/generator.js'
-import { catatSalah, belumPernahMuncul } from '../lib/storage.js'
+import { useState } from 'react'
+import { SUBTES } from '../lib/seed.js'
+import { catatSalah, belumPernahMuncul, tandaiMuncul } from '../lib/storage.js'
 import { bankSoal } from '../data/index.js'
 
 const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
@@ -14,10 +13,10 @@ export default function Jelajah() {
   const [jawaban, setJawaban] = useState({})
 
   function mulai() {
-    tandaiMuncul(acak.map((s) => s.id))
     let pool = bankSoal.filter((s) => s.subtes === subtes)
     if (hanyaBaru) pool = pool.filter((s) => belumPernahMuncul(s.id))
     const acak = [...pool].sort(() => Math.random() - 0.5).slice(0, jumlah)
+    tandaiMuncul(acak.map((s) => s.id))
     setDaftar(acak)
     setJawaban({})
   }
@@ -58,6 +57,14 @@ export default function Jelajah() {
           Tampilkan
         </button>
       </div>
+
+      {daftar.length === 0 && (
+        <div className="kartu" style={{ fontSize: 14, color: '#6b7280' }}>
+          {hanyaBaru
+            ? 'Semua soal subtes ini sudah pernah muncul. Matikan filter untuk mengulang.'
+            : 'Pilih subtes dan jumlah soal, lalu tekan Tampilkan.'}
+        </div>
+      )}
 
       {daftar.map((soal, i) => {
         const dipilih = jawaban[soal.id]
