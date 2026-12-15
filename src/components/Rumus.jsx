@@ -1,122 +1,119 @@
+import { useMemo } from 'react'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 
-// Normalisasi: ubah \\( menjadi \( dan \\[ menjadi \[
-// supaya data yang salah tulis backslash tetap terbaca.
-function normalisasi(teks) {
-  return String(teks)
-    .replace(/\\\\\(/g, '\\(')
-    .replace(/\\\\\)/g, '\\)')
-    .replace(/\\\\\[/g, '\\[')
-    .replace(/\\\\\]/g, '\\]')
+// Urutan penting: pembuka terpanjang lebih dulu, baru yang pendek.
+const PEMBUKA = [
+  { buka: '\\[', tutup: '\\]', blok: true },
+  { buka: '\\(', tutup: '\\)', blok: false },
+  { buka: '$$', tutup: '$$', blok: true },
+  { buka: '$', tutup: '$', blok: false },
+]
+
+// Cari penutup yang kurung kurawalnya seimbang, mulai dari posisi setelah pembuka.
+function cariPenutup(teks, mulai, tutup) {
+  let j = mulai
+  let dalam = 0
+  while (j < teks.length) {
+    const c = teks[j]
+    if (c === '\\' && j + 1 < teks.length) {
+      j += 2
+      continue
+    }
+    if (c === '{') dalam += 1
+    else if (c === '}') dalam = Math.max(0, dalam - 1)
+    else if (dalam === 0 && teks.startsWith(tutup, j)) return j
+    j += 1
+  }
+  return -1
 }
 
 // Pecah teks jadi potongan biasa dan potongan rumus.
-// Didukung: \( ... \), \[ ... \], $...$, dan $$...$$
-function pecah(teksAsli) {
-  const teks = normalisasi(teksAsli)
+export function pecah(teks) {
+  const sumber = String(teks ?? '')
   const bagian = []
-  let i = 0
   let teksBiasa = ''
+  let i = 0
 
-  const buangTeksBiasa = () => {
+  const dorongTeks = () => {
     if (teksBiasa) {
       bagian.push({ rumus: false, isi: teksBiasa })
       teksBiasa = ''
     }
   }
 
-  while (i < teks.length) {
-    let pembuka = null
-    let penutup = null
-    let blok = false
+  while (i < sumber.length) {
+    const cocok = PEMBUKA.find((p) => sumber.startsWith(p.buka, i))
 
-    if (teks.startsWith('\\[', i)) {
-      pembuka = 2
-      penutup = '\\]'
-      blok = true
-    } else if (teks.startsWith('\\(', i)) {
-      pembuka = 2
-      penutup = '\\)'
-      blok = false
-    } else if (teks.startsWith('$$', i)) {
-      pembuka = 2
-      penutup = '$$'
-      blok = true
-    } else if (teks[i] === '$') {
-      pembuka = 1
-      penutup = '$'
-      blok = false
-    }
-
-    if (!pembuka) {
-      teksBiasa += teks[i]
+    if (!cocok) {
+      teksBiasa += sumber[i]
       i += 1
       continue
     }
 
-    // Cari penutup yang kurung kurawalnya seimbang,
-    // supaya \dfrac{3}{4} tidak terpotong di } pertama.
-    let j = i + pembuka
-    let dalam = 0
-    let ketemu = -1
+    const mulaiIsi = i + cocok.buka.length
+    const akhir = cariPenutup(sumber, mulaiIsi, cocok.tutup)
 
-    while (j < teks.length) {
-      const c = teks[j]
-
-      if (c === '\\' && j + 1 < teks.length) {
-        j += 2
-        continue
-      }
-      if (c === '{') {
-        dalam += 1
-      } else if (c === '}') {
-        dalam -= 1
-      } else if (dalam === 0 && teks.startsWith(penutup, j)) {
-        ketemu = j
-        break
-      }
-      j += 1
+    if (akhir === -1) {
+      // Tanpa penutup: jangan telan sisa teks, cukup lewati pembukanya.
+      teksBiasa += sumber.slice(i, mulaiIsi)
+      i = mulaiIsi
+      continue
     }
 
-    if (ketemu === -1) {
-      // Tidak ada penutup — biarkan sebagai teks biasa.
-      teksBiasa += teks.slice(i)
-      break
+    const isi = sumber.slice(mulaiIsi, akhir)
+    if (!isi.trim()) {
+      // "$ $" atau "\(\)" kosong: biarkan apa adanya, jangan render rumus kosong.
+      teksBiasa += sumber.slice(i, akhir + cocok.tutup.length)
+      i = akhir + cocok.tutup.length
+      continue
     }
 
-    buangTeksBiasa()
-    bagian.push({ rumus: true, isi: teks.slice(i + pembuka, ketemu), blok })
-    i = ketemu + penutup.length
+    dorongTeks()
+    bagian.push({ rumus: true, isi, blok: cocok.blok })
+    i = akhir + cocok.tutup.length
   }
 
-  buangTeksBiasa()
+  dorongTeks()
   return bagian
 }
 
-export default function Rumus({ teks = '' }) {
-  if (!teks) return null
+function renderRumus(isi, blok) {
+  try {
+    return katex.renderToString(isi, {
+      throwOnError: false,
+      displayMode: blok,
+      strict: false,
+      output: 'html',
+      trust: false,
+    })
+  } catch {
+    return null
+  }
+}
+
+export default function Rumus({ teks = '', blok: paksaBlok = false }) {
+  const bagian = useMemo(() => pecah(teks), [teks])
+
+  if (!bagian.length) return null
 
   return (
     <>
-      {pecah(teks).map((b, i) => {
-        if (!b.rumus) return <span key={i}>{b.isi}</span>
+      {bagian.map((b, i) => {
+        if (!b.rumus) return <span key={`t${i}`}>{b.isi}</span>
 
-        let html
-        try {
-          html = katex.renderToString(b.isi, {
-            throwOnError: false,
-            displayMode: b.blok,
-            strict: false,
-          })
-        } catch {
-          return <span key={i}>{b.isi}</span>
-        }
+        const html = renderRumus(b.isi, b.blok || paksaBlok)
+        if (!html) return <span key={`g${i}`}>{b.isi}</span>
 
         return (
           <span
-            key={i}
-            style={b.blok ? { display: 'block', margin: '8px 0' } : undefined}
+            key={`r${i}`}
+            className={b.blok || paksaBlok ? 'rumus-blok' : 'rumus-inline'}
+            style={
+              b.blok || paksaBlok
+                ? { display: 'block', margin: '8px 0', overflowX: 'auto' }
+                : undefined
+            }
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )
