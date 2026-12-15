@@ -1,9 +1,20 @@
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 
+// Normalisasi: ubah \\( menjadi \( dan \\[ menjadi \[
+// supaya data yang salah tulis backslash tetap terbaca.
+function normalisasi(teks) {
+  return String(teks)
+    .replace(/\\\\\(/g, '\\(')
+    .replace(/\\\\\)/g, '\\)')
+    .replace(/\\\\\[/g, '\\[')
+    .replace(/\\\\\]/g, '\\]')
+}
+
 // Pecah teks jadi potongan biasa dan potongan rumus.
 // Didukung: \( ... \), \[ ... \], $...$, dan $$...$$
-function pecah(teks) {
+function pecah(teksAsli) {
+  const teks = normalisasi(teksAsli)
   const bagian = []
   let i = 0
   let teksBiasa = ''
@@ -21,13 +32,21 @@ function pecah(teks) {
     let blok = false
 
     if (teks.startsWith('\\[', i)) {
-      pembuka = 2; penutup = '\\]'; blok = true
+      pembuka = 2
+      penutup = '\\]'
+      blok = true
     } else if (teks.startsWith('\\(', i)) {
-      pembuka = 2; penutup = '\\)'; blok = false
+      pembuka = 2
+      penutup = '\\)'
+      blok = false
     } else if (teks.startsWith('$$', i)) {
-      pembuka = 2; penutup = '$$'; blok = true
+      pembuka = 2
+      penutup = '$$'
+      blok = true
     } else if (teks[i] === '$') {
-      pembuka = 1; penutup = '$'; blok = false
+      pembuka = 1
+      penutup = '$'
+      blok = false
     }
 
     if (!pembuka) {
@@ -36,19 +55,24 @@ function pecah(teks) {
       continue
     }
 
-    // cari penutup yang kurung kurawalnya seimbang
+    // Cari penutup yang kurung kurawalnya seimbang,
+    // supaya \dfrac{3}{4} tidak terpotong di } pertama.
     let j = i + pembuka
     let dalam = 0
     let ketemu = -1
+
     while (j < teks.length) {
       const c = teks[j]
+
       if (c === '\\' && j + 1 < teks.length) {
         j += 2
         continue
       }
-      if (c === '{') dalam += 1
-      else if (c === '}') dalam -= 1
-      else if (dalam === 0 && teks.startsWith(penutup, j)) {
+      if (c === '{') {
+        dalam += 1
+      } else if (c === '}') {
+        dalam -= 1
+      } else if (dalam === 0 && teks.startsWith(penutup, j)) {
         ketemu = j
         break
       }
@@ -56,7 +80,7 @@ function pecah(teks) {
     }
 
     if (ketemu === -1) {
-      // tidak ada penutup — biarkan sebagai teks biasa
+      // Tidak ada penutup — biarkan sebagai teks biasa.
       teksBiasa += teks.slice(i)
       break
     }
@@ -70,14 +94,14 @@ function pecah(teks) {
   return bagian
 }
 
-
 export default function Rumus({ teks = '' }) {
   if (!teks) return null
 
   return (
     <>
-      {pecah(String(teks)).map((b, i) => {
+      {pecah(teks).map((b, i) => {
         if (!b.rumus) return <span key={i}>{b.isi}</span>
+
         let html
         try {
           html = katex.renderToString(b.isi, {
@@ -88,6 +112,7 @@ export default function Rumus({ teks = '' }) {
         } catch {
           return <span key={i}>{b.isi}</span>
         }
+
         return (
           <span
             key={i}
