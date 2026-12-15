@@ -53,11 +53,14 @@ export default function Progres() {
     return { subtes: s, total, salah: salahSub, belumSalah: total - salahSub }
   })
 
-  // Proyeksi skor SKD dari simulasi terakhir
+  // Skor simulasi terakhir per subtes (sudah dalam skala 0-550)
   const terakhir = simulasi[0]
-  const skor = terakhir
+  const skor = terakhir?.perSubtes
     ? {
-        twk: Math.round((terakhir.benar / terakhir.total) * 0), // placeholder, lihat catatan
+        twk: terakhir.perSubtes.twk ?? 0,
+        tiu: terakhir.perSubtes.tiu ?? 0,
+        tkp: terakhir.perSubtes.tkp ?? 0,
+        total: (terakhir.benar ?? 0) * 5,
       }
     : null
 
@@ -96,7 +99,7 @@ export default function Progres() {
             <tbody>
               {perSubtes.map((r) => (
                 <tr key={r.subtes}>
-                  <td>{LABEL[r.subtes]}</td>
+                  <td>{LABEL[r.subtes] ?? r.subtes.toUpperCase()}</td>
                   <td>{r.total}</td>
                   <td>{r.belumSalah}</td>
                   <td>{r.salah}</td>
@@ -110,25 +113,32 @@ export default function Progres() {
 
       {tab === 'ambang' && (
         <div className="kartu">
+          {!skor && (
+            <div style={{ fontSize: 14, color: '#6b7280', marginBottom: 16 }}>
+              Belum ada simulasi — kerjakan satu di tab Simulasi untuk melihat posisimu
+              terhadap ambang batas.
+            </div>
+          )}
+
           <div style={{ fontWeight: 600, marginBottom: 4 }}>Jalur umum</div>
           <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 12 }}>
             Wajib lulus tiap subtes sekaligus total.
           </div>
-          <Bar nilai={AMBANG.umum.twk} target={AMBANG.umum.twk} label="TWK (min. 65)" />
-          <Bar nilai={AMBANG.umum.tiu} target={AMBANG.umum.tiu} label="TIU (min. 80)" />
-          <Bar nilai={AMBANG.umum.tkp} target={AMBANG.umum.tkp} label="TKP (min. 166)" />
-          <Bar nilai={AMBANG.umum.total} target={AMBANG.umum.total} label="Total (min. 311)" />
+          <Bar nilai={skor?.twk ?? 0} target={AMBANG.umum.twk} label="TWK (min. 65)" />
+          <Bar nilai={skor?.tiu ?? 0} target={AMBANG.umum.tiu} label="TIU (min. 80)" />
+          <Bar nilai={skor?.tkp ?? 0} target={AMBANG.umum.tkp} label="TKP (min. 166)" />
+          <Bar nilai={skor?.total ?? 0} target={AMBANG.umum.total} label="Total (min. 311)" />
 
           <div style={{ fontWeight: 600, marginTop: 20, marginBottom: 4 }}>Jalur cumlaude</div>
           <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 12 }}>
             Dua syarat terpisah, keduanya harus terpenuhi.
           </div>
-          <Bar nilai={AMBANG.cumlaude.total} target={AMBANG.cumlaude.total} label="Total kumulatif (min. 311)" />
-          <Bar nilai={AMBANG.cumlaude.tiu} target={AMBANG.cumlaude.tiu} label="TIU (min. 85)" />
+          <Bar nilai={skor?.total ?? 0} target={AMBANG.cumlaude.total} label="Total kumulatif (min. 311)" />
+          <Bar nilai={skor?.tiu ?? 0} target={AMBANG.cumlaude.tiu} label="TIU (min. 85)" />
 
           <div style={{ fontSize: 12, color: '#6b7280', marginTop: 16, lineHeight: 1.6 }}>
-            Skor SKD = jumlah soal benar × 5 (maks. 550). Angka di atas adalah target,
-            bukan skor kamu. Skor simulasi terakhir ada di tab Simulasi.
+            Skor SKD = jumlah soal benar × 5 (maks. 550). Angka di atas adalah skor
+            simulasi terakhirmu, bukan target. Skor simulasi lain ada di tab Simulasi.
           </div>
         </div>
       )}
@@ -145,6 +155,9 @@ export default function Progres() {
                   <th>Benar</th>
                   <th>Total</th>
                   <th>Skor</th>
+                  <th>TWK</th>
+                  <th>TIU</th>
+                  <th>TKP</th>
                 </tr>
               </thead>
               <tbody>
@@ -154,6 +167,9 @@ export default function Progres() {
                     <td>{r.benar}</td>
                     <td>{r.total}</td>
                     <td>{r.benar * 5}</td>
+                    <td>{r.perSubtes?.twk ?? '—'}</td>
+                    <td>{r.perSubtes?.tiu ?? '—'}</td>
+                    <td>{r.perSubtes?.tkp ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>
