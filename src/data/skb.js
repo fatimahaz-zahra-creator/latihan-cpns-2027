@@ -206,13 +206,7 @@ export const bankSKB = [
     subtes: 'skb',
     aspek: 'Pengolahan Data',
     soal: 'Data gaji (juta rupiah) di satu kantor: 3, 4, 4, 5, 6, 7, 40. Rata-rata dan median data tersebut berturut-turut adalah...',
-    opsi: [
-      '9,86 dan 5',
-      '9,86 dan 6',
-      '11,00 dan 5',
-      '5,00 dan 9,86',
-      '9,86 dan 7',
-    ],
+    opsi: ['9,86 dan 5', '9,86 dan 6', '11,00 dan 5', '5,00 dan 9,86', '9,86 dan 7'],
     jawaban: 0,
     pembahasan:
       'Jumlah \\(= 3+4+4+5+6+7+40 = 69\\), sehingga rata-rata \\(= \\frac{69}{7} \\approx 9{,}86\\). Data sudah terurut dengan \\(n = 7\\), median adalah data ke-4 yaitu **5**. Nilai 40 adalah outlier: rata-rata tertarik naik hampir dua kali lipat, sedangkan median tetap 5.',
@@ -233,7 +227,7 @@ export const bankSKB = [
     pembahasan:
       'Sampling acak sederhana memberi peluang terpilih yang sama dan diketahui bagi setiap anggota populasi, sehingga memenuhi syarat dasar inferensi statistik.',
   },
-    {
+  {
     id: 'skb-019',
     subtes: 'skb',
     aspek: 'Persiapan Kegiatan Statistik',
@@ -307,7 +301,7 @@ export const bankSKB = [
     pembahasan:
       'Kerangka acuan (ToR) menjadi dasar perencanaan: apa yang diukur, siapa populasinya, metode apa yang dipakai, kapan dan dengan sumber daya apa. Kuesioner dan metadata adalah turunan teknis dari ToR.',
   },
-    {
+  {
     id: 'skb-024',
     subtes: 'skb',
     aspek: 'Pengumpulan Data',
@@ -391,18 +385,12 @@ export const bankSKB = [
     pembahasan:
       '**Stratified random sampling** membagi populasi menjadi strata yang homogen di dalam dan heterogen antarkelompok, lalu menarik sampel acak di setiap strata. Cara ini menurunkan varians estimasi dibanding acak sederhana bila strata memang tepat.',
   },
-    {
+  {
     id: 'skb-030',
     subtes: 'skb',
     aspek: 'Pengolahan Data',
     soal: 'Data pendapatan (juta rupiah) satu rumah tangga kosong. Nilainya diisi dengan median pendapatan rumah tangga lain di wilayah yang sama. Teknik ini disebut...',
-    opsi: [
-      'Editing',
-      'Imputasi',
-      'Coding',
-      'Tabulating',
-      'Weighting',
-    ],
+    opsi: ['Editing', 'Imputasi', 'Coding', 'Tabulating', 'Weighting'],
     jawaban: 1,
     pembahasan:
       '**Imputasi** mengisi nilai yang hilang dengan nilai pengganti yang wajar, misalnya median atau rata-rata kelompok. Imputasi menjaga jumlah sampel tetap utuh, tetapi menambah ketidakpastian yang sebaiknya dilaporkan sebagai *imputation rate*.',
@@ -475,7 +463,7 @@ export const bankSKB = [
     pembahasan:
       '\\[\\sigma = \\sqrt{\\frac{(4-8)^2+(6-8)^2+(8-8)^2+(10-8)^2+(12-8)^2}{5}} = \\sqrt{\\frac{16+4+0+4+16}{5}} = \\sqrt{8} \\approx 2{,}83\\] Jika dianggap sampel, pembaginya \\(n-1 = 4\\) sehingga \\(s = \\sqrt{10} \\approx 3{,}16\\).',
   },
-    {
+  {
     id: 'skb-036',
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
@@ -538,7 +526,7 @@ export const bankSKB = [
     subtes: 'skb',
     aspek: 'Analisis Data Statistik',
     soal: 'Rasio ketergantungan suatu wilayah dengan penduduk usia \\(0-14\\) tahun 600.000, usia \\(15-64\\) tahun 1.200.000, dan usia \\(65+\\) 200.000 adalah...',
-    opsi: ['16,67', '50,00', '66,67', '75,00', '150,00'],
+    opsi: ['16{,}67', '50{,}00', '66{,}67', '75{,}00', '150{,}00'],
     jawaban: 2,
     pembahasan:
       '\\[DR = \\frac{600{.}000 + 200{.}000}{1{.}200{.}000} \\times 100 = \\frac{800{.}000}{1{.}200{.}000} \\times 100 \\approx 66{,}67\\] Artinya setiap 100 penduduk produktif menanggung sekitar 67 penduduk tidak produktif.',
@@ -549,7 +537,7 @@ export const bankSKB = [
     aspek: 'Analisis Data Statistik',
     soal: 'Jika \\(p\\)-value suatu uji adalah \\(0{,}12\\) pada \\(\\alpha = 0{,}05\\), kesimpulan yang tepat adalah...',
     opsi: [
-      'Tolak \\(H_0\\) karena \\(p < 0{,}5\\)',
+      'Tolak \\(H_0\\) karena \\(p < 0{,}05\\)',
       'Gagal menolak \\(H_0\\) karena \\(p > \\alpha\\)',
       'Terima \\(H_0\\) sebagai kebenaran pasti',
       'Tolak \\(H_1\\) karena \\(p\\) kecil',
@@ -569,7 +557,7 @@ export const bankSKB = [
     pembahasan:
       '**Simpangan baku** adalah akar varians, sehingga satuannya sama dengan data (misalnya cm atau rupiah). Varians bersatuan kuadrat, sedangkan koefisien variasi tidak bersatuan karena berupa persentase.',
   },
-    {
+  {
     id: 'skb-043',
     subtes: 'skb',
     aspek: 'Diseminasi',
@@ -633,7 +621,7 @@ export const bankSKB = [
     pembahasan:
       'Revisi harus **transparan**: disertai alasan, tanggal, dan penanda versi, sehingga pengguna tahu angka mana yang berlaku. Mengganti diam-diam merusak keterlacakan dan kepercayaan terhadap data resmi.',
   },
-    {
+  {
     id: 'skb-047',
     subtes: 'skb',
     aspek: 'Diseminasi',
@@ -659,7 +647,7 @@ export const bankSKB = [
     pembahasan:
       'UU 16/1997 membagi statistik menjadi tiga: **dasar** (BPS), **sektoral** (instansi pemerintah sesuai bidang tugasnya), dan **khusus** (lembaga, organisasi, atau perorangan untuk kebutuhan sendiri).',
   },
-    {
+  {
     id: 'skb-049',
     subtes: 'skb',
     aspek: 'Statistik Dasar',
@@ -674,8 +662,8 @@ export const bankSKB = [
     subtes: 'skb',
     aspek: 'Statistik Dasar',
     soal: 'Data pengeluaran harian (ribu rupiah): 20, 25, 25, 30, 35, 40, 45, 50. Nilai kuartil pertama \\((Q_1)\\) dan kuartil ketiga \\((Q_3)\\) berturut-turut adalah...',
-    opsi: ['25 dan 40', '25 dan 42,5', '27,5 dan 42,5', '30 dan 45', '25 dan 45'],
-    jawaban: 2,
+    opsi: ['25 dan 40', '25 dan 42{,}5', '30 dan 40', '30 dan 45', '25 dan 45'],
+    jawaban: 1,
     pembahasan:
       'Data sudah terurut dengan \\(n = 8\\). Median \\((Q_2)\\) adalah rata-rata data ke-4 dan ke-5: \\(\\frac{30+35}{2} = 32{,}5\\). Setengah bawah (20, 25, 25, 30) memberi \\(Q_1 = \\frac{25+25}{2} = 25\\), dan setengah atas (35, 40, 45, 50) memberi \\(Q_3 = \\frac{40+45}{2} = 42{,}5\\).',
   },
