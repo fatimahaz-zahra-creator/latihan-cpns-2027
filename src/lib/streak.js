@@ -1,49 +1,91 @@
-const KUNCI_STREAK = 'cpns.streak'
-const KUNCI_FREEZE = 'cpns.freeze'
+import { tanggalHariIni } from './seed.js'
+
+const KUNCI_STREAK = 'cpns2027.streak'
 
 export function stateAwal(tanggal) {
-  return { terakhir: tanggal, panjang: 0, terpanjang: 0, freeze: 1 }
+  return {
+    sekarang: 0,
+    terpanjang: 0,
+    terakhir: null,
+    subtesHariIni: [],
+    tanggalSubtes: tanggal,
+    freezeTerpakai: 0,
+    mingguFreeze: mingguKe(tanggal),
+  }
 }
 
 export function muatStreak() {
   try {
-    const mentah = localStorage.getItem(KUNCI_STREAK)
-    return mentah ? JSON.parse(mentah) : null
+    const raw = localStorage.getItem(KUNCI_STREAK)
+    return raw ? JSON.parse(raw) : null
   } catch {
     return null
   }
 }
 
-export function simpanStreak(state) {
+export function simpanStreak(s) {
   try {
-    localStorage.setItem(KUNCI_STREAK, JSON.stringify(state))
-  } catch {
-    /* abaikan */
-  }
+    localStorage.setItem(KUNCI_STREAK, JSON.stringify(s))
+  } catch {}
 }
 
-export function centang(tanggal, state) {
-  if (!state) return { ...stateAwal(tanggal), panjang: 1, terpanjang: 1 }
-  if (state.terakhir === tanggal) return state
-  const panjang = state.panjang + 1
+// Minggu ke berapa sejak 1 Jan 2027 (Senin sebagai awal minggu)
+export function mingguKe(tanggal) {
+  const awal = new Date('2027-01-01T00:00:00Z')
+  const t = new Date(tanggal + 'T00:00:00Z')
+  const hari = Math.floor((t - awal) / 86400000)
+  return Math.max(1, Math.floor(hari / 7) + 1)
+}
+
+export function faseBebas(s) {
+  return mingguKe(s.tanggalSubtes || tanggalHariIni()) <= 3
+}
+
+export function centang(s, tanggal, subtes) {
+  const baru = { ...s }
+  if (baru.tanggalSubtes !== tanggal) {
+    baru.tanggalSubtes = tanggal
+    baru.subtesHariIni = []
+  }
+  if (!baru.subtesHariIni.includes(subtes)) baru.subtesHariIni.push(subtes)
+  return baru
+}
+
+export function harilengkap(s, tanggal) {
+  const baru = { ...s }
+  if (baru.terakhir === tanggal) return baru
+  baru.terakhir = tanggal
+  baru.sekarang = (baru.sekarang || 0) + 1
+  baru.terpanjang = Math.max(baru.terpanjang || 0, baru.sekarang)
+  return baru
+}
+
+export function bisaFreeze(s) {
+  const m = mingguKe(tanggalHariIni())
+  if (s.mingguFreeze !== m) return true
+  return (s.freezeTerpakai || 0) < 1
+}
+
+export function pakaiFreeze(s, tanggal) {
+  const m = mingguKe(tanggal)
   return {
-    ...state,
-    terakhir: tanggal,
-    panjang,
-    terpanjang: Math.max(state.terpanjang || 0, panjang),
+    ...s,
+    freezeTerpakai: s.mingguFreeze === m ? (s.freezeTerpakai || 0) + 1 : 1,
+    mingguFreeze: m,
+    terakhir: s.terakhir, // streak tidak bertambah, hanya tidak putus
   }
 }
 
-export function bisaFreeze(state) {
-  return state && state.freeze > 0
-}
-
-export function pakaiFreeze(state) {
-  if (!state || state.freeze <= 0) return state
-  return { ...state, freeze: state.freeze - 1, terakhir: new Date().toISOString().slice(0, 10) }
-}
-
-export function harilenGkap(state, tanggal) {
-  if (!state) return true
-  return state.terakhir !== tanggal
+export function ringkasan(s) {
+  const m = mingguKe(tanggalHariIni())
+  const freezeTersisa = s.mingguFreeze === m ? Math.max(0, 1 - (s.freezeTerpakai || 0)) : 1
+  return {
+    sekarang: s.sekarang || 0,
+    terpanjang: s.terpanjang || 0,
+    subtesHariIni: s.tanggalSubtes === tanggalHariIni() ? s.subtesHariIni || [] : [],
+    tantanganSelesai: (s.subtesHariIni || []).length >= 5,
+    faseBebas: faseBebas(s),
+    minggu: m,
+    freezeTersisa,
+  }
 }
