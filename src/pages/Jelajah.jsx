@@ -14,6 +14,7 @@ export default function Jelajah() {
   const [jawaban, setJawaban] = useState({})
 
   function mulai() {
+    tandaiMuncul(acak.map((s) => s.id))
     let pool = bankSoal.filter((s) => s.subtes === subtes)
     if (hanyaBaru) pool = pool.filter((s) => belumPernahMuncul(s.id))
     const acak = [...pool].sort(() => Math.random() - 0.5).slice(0, jumlah)
