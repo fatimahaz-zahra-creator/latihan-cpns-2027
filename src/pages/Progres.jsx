@@ -4,7 +4,7 @@ import { bacaRiwayatSimulasi, bacaSoalSalah } from '../lib/storage.js'
 import { bankSoal } from '../data/index.js'
 import Rumus from '../components/Rumus.jsx'
 
-const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', SKB: 'SKB' }
+const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
 
 // Ambang batas SKD CPNS (skala 0-550, benar = 5 poin)
 const AMBANG = {
