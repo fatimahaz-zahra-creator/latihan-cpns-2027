@@ -1,77 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import HariIni from './pages/HariIni.jsx'
+import Latihan from './pages/Latihan.jsx'
+import Simulasi from './pages/Simulasi.jsx'
+import Jelajah from './pages/Jelajah.jsx'
+import Progres from './pages/Progres.jsx'
 
-const TABS = [
-  { id: 'hariini', label: 'Hari Ini', icon: '📅' },
-  { id: 'latihan', label: 'Latihan', icon: '✍️' },
-  { id: 'simulasi', label: 'Simulasi', icon: '⏱️' },
-  { id: 'jelajah', label: 'Jelajah', icon: '🔍' },
-  { id: 'progres', label: 'Progres', icon: '📊' },
+const HALAMAN = [
+  { key: 'hariini', label: 'HariIni', komponen: HariIni, icon: '📅' },
+  { key: 'latihan', label: 'Latihan', komponen: Latihan, icon: '✍️' },
+  { key: 'simulasi', label: 'Simulasi', komponen: Simulasi, icon: '⏱️' },
+  { key: 'jelajah', label: 'Jelajah', komponen: Jelajah, icon: '🔍' },
+  { key: 'progres', label: 'Progres', komponen: Progres, icon: '📊' },
 ]
 
-function bacaTabAwal() {
-  try {
-    const hash = window.location.hash.replace('#', '')
-    return TABS.some((t) => t.id === hash) ? hash : 'hariini'
-  } catch {
-    return 'hariini'
-  }
-}
-
 export default function App() {
-  const [tab, setTab] = useState(bacaTabAwal)
-
-  useEffect(() => {
-    function onHash() {
-      const hash = window.location.hash.replace('#', '')
-      if (TABS.some((t) => t.id === hash)) setTab(hash)
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
-
-  function pilihTab(id) {
-    setTab(id)
-    if (window.location.hash !== `#${id}`) {
-      window.location.hash = id
-    }
-  }
+  const [aktif, setAktif] = useState('hariini')
+  const Halaman = HALAMAN.find((h) => h.key === aktif).komponen
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <div>
-          <h1 className="app-title">Latihan CPNS 2027</h1>
-          <p className="app-subtitle">Statistisi Ahli Pertama · BPS</p>
-        </div>
-        <span className="pill">SKD + SKB</span>
-      </header>
-
-      <main className="app-main">
-        <section className="card">
-          <h2 className="card-title">Selamat datang</h2>
-          <p className="card-sub">
-            Aplikasi sedang disiapkan. Halaman akan muncul di sini.
-          </p>
-          <p className="small muted">
-            Tab aktif: <strong>{tab}</strong>
-          </p>
-        </section>
-      </main>
-
-      <nav className="tabbar" aria-label="Navigasi utama">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className="tab"
-            aria-current={tab === t.id ? 'page' : undefined}
-            onClick={() => pilihTab(t.id)}
-          >
-            <span className="tab-icon" aria-hidden="true">
-              {t.icon}
-            </span>
-            {t.label}
-          </button>
+    <div style={{ maxWidth: 720, margin: '0 auto', padding: 12 }}>
+      <main><Halaman /></main>
+      <nav className="nav-bawah">
+        {HALAMAN.map((h) => (
+          <a key={h.key} href="#" className={h.key === aktif ? 'aktif' : ''}
+            onClick={(e) => { e.preventDefault(); setAktif(h.key) }}>
+            {h.label}
+          </a>
         ))}
       </nav>
     </div>
