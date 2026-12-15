@@ -1,4 +1,4 @@
-import { bankSoal } from '../data/index.js'
+import { BANK } from '../data/index.js'
 
 export const SUBTES = ['twk', 'tiu', 'tkp', 'skb']
 
@@ -26,7 +26,7 @@ function acakDenganBenih(seed) {
 }
 
 export function soalHarian(subtes, tanggal, jumlah = 3) {
-  const pool = bankSoal.filter((s) => s.subtes === subtes)
+  const pool = BANK.filter((s) => s.subtes === subtes)
   const rnd = acakDenganBenih(benihHarian(tanggal + subtes))
   const salinan = [...pool]
   for (let i = salinan.length - 1; i > 0; i--) {
