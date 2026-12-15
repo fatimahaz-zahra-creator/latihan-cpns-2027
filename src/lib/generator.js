@@ -1,7 +1,21 @@
 import { BANK, BANK_PER_SUBTES } from '../data/index.js'
 
+export const KOMPOSISI_CAT = { twk: 30, tiu: 35, tkp: 45 }
+export const SUBTES = ['twk', 'tiu', 'tkp', 'skb']
+
+const MOD = 2147483647 // Park-Miller, 2^31 - 1
+
 function acak(arr) {
   return arr[Math.floor(Math.random() * arr.length)]
+}
+
+// Benih dari string apa pun -> integer 1..MOD-1. Selalu valid untuk Park-Miller.
+function benihDari(teks) {
+  let h = 1
+  for (const ch of String(teks)) {
+    h = (h * 31 + ch.charCodeAt(0)) % MOD
+  }
+  return h <= 0 ? 1 : h
 }
 
 // Fisher-Yates. benih null = acak sungguhan; angka = deterministik.
@@ -13,9 +27,9 @@ function kocok(arr, benihAwal = null) {
     if (benih === null) {
       j = Math.floor(Math.random() * (i + 1))
     } else {
-      // Park-Miller: benih harus 1..2147483646, jangan sampai 0
-      benih = (benih * 48271) % 2147483647
-      if (benih <= 0) benih += 2147483646
+      // Park-Miller: benih harus 1..MOD-1, jangan sampai 0
+      benih = (benih * 48271) % MOD
+      if (benih <= 0) benih += MOD - 1
       j = benih % (i + 1)
     }
     ;[disalin[i], disalin[j]] = [disalin[j], disalin[i]]
@@ -28,30 +42,39 @@ function sumberUntuk(subtes) {
 }
 
 // Selalu tempelkan subtes ke tiap soal, supaya hilir bisa menghitung per subtes.
-export function campurSoal(n = 10, subtes = null) {
-  const sumber = sumberUntuk(subtes)
-  return kocok(sumber)
-    .slice(0, Math.min(n, sumber.length))
-    .map((s) => ({ ...s, subtes: s.subtes || subtes }))
+function tempelSubtes(daftar, subtes) {
+  return daftar.map((s) => ({ ...s, subtes: s.subtes || subtes || null }))
 }
 
+export function campurSoal(n = 10, subtes = null, benih = null) {
+  const sumber = sumberUntuk(subtes)
+  const jumlah = Math.min(Math.max(1, Number(n) || 1), sumber.length)
+  return tempelSubtes(kocok(sumber, benih).slice(0, jumlah), subtes)
+}
+
+// Soal harian: sama sepanjang hari, berganti tiap tanggal.
+// Urutan argumen: (tanggal, n, subtes). Bisa juga dipanggil (tanggal, subtes).
 export function soalHarian(tanggal, n = 15, subtes = null) {
-  // benih deterministik per tanggal: soal harian sama sepanjang hari
-  let benih = 1
-  for (const ch of tanggal) benih = (benih * 31 + ch.charCodeAt(0)) % 2147483647
-  if (benih <= 0) benih = 1
+  if (typeof n === 'string' && SUBTES.includes(n)) {
+    subtes = n
+    n = 15
+  }
+  const tanggalAman = String(tanggal ?? '')
   const sumber = sumberUntuk(subtes)
-  return kocok(sumber, benih)
-    .slice(0, Math.min(n, sumber.length))
-    .map((s) => ({ ...s, subtes: s.subtes || subtes }))
+  const jumlah = Math.min(Math.max(1, Number(n) || 1), sumber.length)
+  const benih = benihDari(`${tanggalAman}|${subtes || 'semua'}`)
+  return tempelSubtes(kocok(sumber, benih).slice(0, jumlah), subtes)
 }
 
-export const KOMPOSISI_CAT = { twk: 30, tiu: 35, tkp: 45 }
+// Satu soal per subtes untuk satu tanggal, tanpa pengulangan antar subtes.
+export function soalHarianSemuaSubtes(tanggal, perSubtes = 15) {
+  return SUBTES.flatMap((s) => soalHarian(tanggal, perSubtes, s))
+}
 
-export function simulasiCAT() {
+export function simulasiCAT(benih = null) {
   return Object.entries(KOMPOSISI_CAT).flatMap(([subtes, jumlah]) =>
-    campurSoal(jumlah, subtes)
+    campurSoal(jumlah, subtes, benih === null ? null : benihDari(`${benih}|${subtes}`))
   )
 }
 
-export { acak }
+export { acak, kocok, benihDari }
