@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SUBTES, soalHarian, tanggalHariIni } from '../lib/generator.js'
 import {
   muatStreak, simpanStreak, stateAwal, centang, ringkasan,
@@ -17,7 +17,7 @@ export default function HariIni() {
   const [jawaban, setJawaban] = useState({})
   const [pesan, setPesan] = useState(null)
 
-  const daftar = soalHarian(aktif, hariIni)
+  const daftar = useMemo(() => soalHarian(aktif, hariIni), [aktif, hariIni])
 
   useEffect(() => { simpanStreak(streak) }, [streak])
 
