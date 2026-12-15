@@ -1,4 +1,4 @@
-export const soalTWK = [
+export const bankTWK = [
   {
     id: 'twk-01',
     subtes: 'twk',
