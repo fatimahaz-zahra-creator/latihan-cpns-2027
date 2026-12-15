@@ -21,7 +21,7 @@ export const bankTIU = [
       `\(\dfrac{11}{12}\)`,
     ],
     jawaban: 0,
-    pembahasan: `Samakan penyebut ke 12: \[\frac{9}{12} + \frac{10}{12} - \frac{4}{12} = \frac{15}{12} = \frac{5}{4}\]`,
+    pembahasan: `Samakan penyebut ke 12: \(\frac{9}{12} + \frac{10}{12} - \frac{4}{12} = \frac{15}{12} = \frac{5}{4}\).`,
   },
   {
     id: 'tiu-003',
@@ -54,7 +54,7 @@ export const bankTIU = [
     soal: `Sebuah survei melibatkan 400 rumah tangga. Jika 35% responden berusia di bawah 30 tahun, berapa banyak responden yang berusia 30 tahun atau lebih?`,
     opsi: ['140', '240', '250', '260', '280'],
     jawaban: 3,
-    pembahasan: `Responden berusia 30 tahun atau lebih adalah \(100\% - 35\% = 65\%\). Jumlahnya \[400 \times 0{,}65 = 260 \text{ responden}\]`,
+    pembahasan: `Responden berusia 30 tahun atau lebih adalah \(100\% - 35\% = 65\%\). Jumlahnya \(400 \times 0{,}65 = 260\) responden.`,
   },
   {
     id: 'tiu-006',
@@ -81,7 +81,7 @@ export const bankTIU = [
     soal: `Nilai dari \(\sqrt{144} + 3^3 - 4 \times 5\) adalah...`,
     opsi: ['17', '19', '21', '23', '27'],
     jawaban: 1,
-    pembahasan: `Kerjakan sesuai urutan operasi: \[\sqrt{144} + 27 - 20 = 12 + 27 - 20 = 19\]`,
+    pembahasan: `Kerjakan sesuai urutan operasi: \(\sqrt{144} + 27 - 20 = 12 + 27 - 20 = 19\).`,
   },
   {
     id: 'tiu-009',
@@ -90,7 +90,7 @@ export const bankTIU = [
     soal: `Seorang petugas mengunjungi 3 desa. Setiap desa dikunjungi 4 kali dalam sebulan. Jika satu kunjungan memerlukan 2,5 jam perjalanan pulang-pergi, total waktu perjalanan dalam sebulan adalah...`,
     opsi: ['20 jam', '25 jam', '30 jam', '32,5 jam', '35 jam'],
     jawaban: 2,
-    pembahasan: `Jumlah kunjungan per bulan \(= 3 \times 4 = 12\). Total waktu \[12 \times 2{,}5 = 30 \text{ jam}\]`,
+    pembahasan: `Jumlah kunjungan per bulan \(= 3 \times 4 = 12\). Total waktu \(12 \times 2{,}5 = 30\) jam.`,
   },
   {
     id: 'tiu-010',
@@ -207,7 +207,7 @@ export const bankTIU = [
     soal: `Nilai dari \(15\% \times 240 + \sqrt{81}\) adalah...`,
     opsi: ['36', '39', '42', '45', '48'],
     jawaban: 3,
-    pembahasan: `\[15\% \times 240 + 9 = 36 + 9 = 45\]`,
+    pembahasan: `\(15\% \times 240 + 9 = 36 + 9 = 45\).`,
   },
   {
     id: 'tiu-021',
@@ -222,7 +222,7 @@ export const bankTIU = [
       `\(\dfrac{8}{75}\)`,
     ],
     jawaban: 2,
-    pembahasan: `\[\frac{2}{5} \times \frac{15}{4} = \frac{30}{20} = \frac{3}{2}\]`,
+    pembahasan: `\(\frac{2}{5} \times \frac{15}{4} = \frac{30}{20} = \frac{3}{2}\).`,
   },
   {
     id: 'tiu-022',
