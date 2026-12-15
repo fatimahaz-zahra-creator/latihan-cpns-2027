@@ -307,4 +307,68 @@ export const bankTIU = [
     jawaban: 1,
     pembahasan: `Pola bergantian: urutan ganjil berisi lingkaran kosong, urutan genap berisi lingkaran penuh. Urutan ke-10 adalah **●**.`,
   },
+  // TIU 31–35 — numerik & verbal. Rumus pakai \( \) agar dibaca Rumus.jsx.
+{
+  id: 'tiu-31',
+  subtes: 'TIU',
+  nomor: 31,
+  soal: 'Nilai dari \\(15\\% \\times 240 + \\sqrt{81}\\) adalah...',
+  pilihan: ['36', '39', '42', '45', '48'],
+  jawaban: 3,
+  pembahasan:
+    '\\(15\\% \\times 240 = 0{,}15 \\times 240 = 36\\). ' +
+    '\\(\\sqrt{81} = 9\\). ' +
+    'Jadi \\(36 + 9 = 45\\).',
+},
+{
+  id: 'tiu-32',
+  subtes: 'TIU',
+  nomor: 32,
+  soal: 'Jika \\(a = 2^{5}\\) dan \\(b = 5^{2}\\), maka...',
+  pilihan: ['\\(a > b\\)', '\\(a < b\\)', '\\(a = b\\)', '\\(a = 2b\\)', '\\(a = b^{2}\\)'],
+  jawaban: 0,
+  pembahasan:
+    '\\(a = 2^{5} = 32\\) dan \\(b = 5^{2} = 25\\). ' +
+    'Karena \\(32 > 25\\), maka \\(a > b\\).',
+},
+{
+  id: 'tiu-33',
+  subtes: 'TIU',
+  nomor: 33,
+  soal: 'Perbandingan jumlah penduduk kota A dan kota B adalah \\(3 : 5\\). Jika jumlah penduduk kota B 45.000 jiwa, jumlah penduduk kota A adalah...',
+  pilihan: ['21.000 jiwa', '24.000 jiwa', '27.000 jiwa', '30.000 jiwa', '33.000 jiwa'],
+  jawaban: 2,
+  pembahasan:
+    'Satu bagian perbandingan \\(= \\dfrac{45.000}{5} = 9.000\\). ' +
+    'Penduduk kota A \\(= 3 \\times 9.000 = 27.000\\) jiwa.',
+},
+{
+  id: 'tiu-34',
+  subtes: 'TIU',
+  nomor: 34,
+  soal: 'Diketahui deret bilangan: 3, 6, 11, 18, 27, ... Suku berikutnya adalah...',
+  pilihan: ['36', '38', '40', '42', '44'],
+  jawaban: 1,
+  pembahasan:
+    'Selisih antarsuku: \\(3, 5, 7, 9, \\ldots\\) (bertambah 2). ' +
+    'Selisih berikutnya \\(11\\), sehingga suku berikutnya \\(= 27 + 11 = 38\\).',
+},
+{
+  id: 'tiu-35',
+  subtes: 'TIU',
+  nomor: 35,
+  soal: 'Semua pegawai BPS wajib memahami statistik. Beberapa pegawai BPS bertugas di lapangan. Kesimpulan yang tepat adalah...',
+  pilihan: [
+    'Semua pegawai lapangan memahami statistik',
+    'Beberapa pegawai yang bertugas di lapangan memahami statistik',
+    'Semua yang memahami statistik bertugas di lapangan',
+    'Tidak ada pegawai lapangan yang memahami statistik',
+    'Semua pegawai BPS bertugas di lapangan',
+  ],
+  jawaban: 1,
+  pembahasan:
+    'Karena semua pegawai BPS memahami statistik, dan sebagian di antaranya bertugas di lapangan, ' +
+    'maka sebagian pegawai lapangan itu pasti memahami statistik. ' +
+    'Pilihan lain melampaui informasi yang diberikan.',
+},
 ]
