@@ -1,85 +1,95 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { SUBTES, tanggalHariIni } from '../lib/seed.js'
-import { bacaRiwayat, bacaRiwayatSimulasi, bacaSoalSalah, eksporBackup, imporBackup } from '../lib/storage.js'
+import { bacaRiwayat, bacaRiwayatSimulasi, bacaSoalSalah } from '../lib/storage.js'
+import { bankSoal } from '../data/index.js'
 
-const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB', psikotes: 'Psikotes' }
+const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
 
 export default function Progres() {
-  const [riwayat] = useState(bacaRiwayatSimulasi())
-  const [salah] = useState(bacaSoalSalah())
-  const [pesan, setPesan] = useState(null)
+  const [tab, setTab] = useState('ringkasan')
 
-  function unduh() {
-    const blob = new Blob([eksporBackup()], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `backup-cpns-${tanggalHariIni()}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-  }
+  const riwayat = useMemo(() => bacaRiwayat(), [])
+  const simulasi = useMemo(() => bacaRiwayatSimulasi(), [])
+  const salah = useMemo(() => bacaSoalSalah(), [])
 
-  function unggah(e) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      try {
-        imporBackup(reader.result)
-        setPesan('Backup berhasil dimuat. Muat ulang halaman untuk melihat data terbaru.')
-      } catch {
-        setPesan('File backup tidak valid.')
-      }
-    }
-    reader.readAsText(file)
-  }
+  const perSubtes = SUBTES.map((s) => {
+    const total = bankSoal.filter((x) => x.subtes === s).length
+    const salahSub = salah.filter((id) => bankSoal.find((x) => x.id === id)?.subtes === s).length
+    return { subtes: s, total, salah: salahSub, benar: total - salahSub }
+  })
 
   return (
-    <div className="ruang">
-      <section className="kartu">
-        <strong>Progres per subtes</strong>
-        <div className="grid-subtes">
-          {SUBTES.map((s) => (
-            <div key={s} className="kotak-subtes">
-              <strong>{LABEL[s]}</strong>
-              <span>0%</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="kartu">
-        <strong>Riwayat simulasi</strong>
-        {riwayat.length === 0 && <p className="kosong">Belum ada simulasi.</p>}
-        {riwayat.map((r, i) => (
-          <div key={i} className="baris-antara">
-            <span>{r.tanggal}</span>
-            <span>{r.benar}/{r.total}</span>
-          </div>
+    <div>
+      <div style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
+        {['ringkasan', 'simulasi', 'salah'].map((t) => (
+          <button key={t} onClick={() => setTab(t)}
+            className={t === tab ? 'opsi benar' : 'opsi'}
+            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0 }}>
+            {t === 'ringkasan' ? 'Ringkasan' : t === 'simulasi' ? 'Simulasi' : 'Bank salah'}
+          </button>
         ))}
-      </section>
+      </div>
 
-      <section className="kartu">
-        <strong>Bank soal salah ({salah.length})</strong>
-        {salah.length === 0 && <p className="kosong">Belum ada soal salah.</p>}
-        {salah.slice(0, 20).map((id) => (
-          <div key={id} className="baris-antara">
-            <span>{id}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="kartu">
-        <strong>Backup</strong>
-        <div className="baris-antara">
-          <button className="pil" onClick={unduh}>Ekspor</button>
-          <label className="pil">
-            Impor
-            <input type="file" accept="application/json" hidden onChange={unggah} />
-          </label>
+      {tab === 'ringkasan' && (
+        <div className="tabel-wrap kartu">
+          <table>
+            <thead>
+              <tr><th>Subtes</th><th>Total soal</th><th>Dikuasai</th><th>Perlu ulang</th></tr>
+            </thead>
+            <tbody>
+              {perSubtes.map((r) => (
+                <tr key={r.subtes}>
+                  <td>{LABEL[r.subtes]}</td>
+                  <td>{r.total}</td>
+                  <td>{r.benar}</td>
+                  <td>{r.salah}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        {pesan && <div className="info-biru">{pesan}</div>}
-      </section>
+      )}
+
+      {tab === 'simulasi' && (
+        <div className="tabel-wrap kartu">
+          {simulasi.length === 0 ? (
+            <div style={{ fontSize: 14, color: '#6b7280' }}>Belum ada simulasi.</div>
+          ) : (
+            <table>
+              <thead><tr><th>Tanggal</th><th>Benar</th><th>Total</th><th>Skor</th></tr></thead>
+              <tbody>
+                {simulasi.map((r, i) => (
+                  <tr key={i}>
+                    <td>{r.tanggal}</td>
+                    <td>{r.benar}</td>
+                    <td>{r.total}</td>
+                    <td>{Math.round((r.benar / r.total) * 100)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {tab === 'salah' && (
+        <div>
+          {salah.length === 0 && <div style={{ fontSize: 14, color: '#6b7280' }}>Belum ada soal salah.</div>}
+          {salah.map((id) => {
+            const s = bankSoal.find((x) => x.id === id)
+            if (!s) return null
+            return (
+              <div key={id} className="kartu">
+                <div style={{ fontWeight: 600 }}>{s.soal}</div>
+                <div style={{ fontSize: 13, color: '#16a34a', marginTop: 6 }}>
+                  Jawaban: {s.opsi[s.jawaban]}
+                </div>
+                <div style={{ fontSize: 13, color: '#374151', marginTop: 4 }}>{s.pembahasan}</div>
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
