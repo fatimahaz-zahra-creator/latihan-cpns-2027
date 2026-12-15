@@ -492,5 +492,3 @@ export const bankTWK = [
       'Bentuk baku untuk kata tanya tempat adalah "di mana" (terpisah), bukan "dimana". Pada kalimat ketiga, "dimana" seharusnya ditulis "Di mana" karena merupakan awal kalimat dan kata tanya tempat.',
   },
 ]
-
-]
