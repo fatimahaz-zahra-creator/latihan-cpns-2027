@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { SUBTES, soalHarian, tanggalHariIni } from '../lib/seed.js'
+import { SUBTES, soalHarian, tanggalHariIni } from '../lib/generator.js'
 import {
   muatStreak, simpanStreak, stateAwal, centang, ringkasan,
   bisaFreeze, pakaiFreeze, hariLengkap,
