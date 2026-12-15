@@ -11,7 +11,7 @@ export const bankTKP = [
       'Menyarankan warga mengurus sendiri lewat daring tanpa penjelasan',
       'Meminta rekan lain menangani karena Anda sudah bersiap pulang',
     ],
-    jawaban: 1,
+    skor: [2, 5, 2, 2, 1],
     pembahasan:
       'Nilai tertinggi ada pada pilihan yang **melayani dengan jelas dan solutif tanpa melanggar ketentuan**. Menjelaskan kekurangan berkas dan membantu melengkapinya menunjukkan orientasi pelayanan, sedangkan menerima berkas tidak lengkap justru merugikan warga di kemudian hari.',
   },
@@ -27,7 +27,7 @@ export const bankTKP = [
       'Menunggu ada pihak lain yang menemukan kesalahan itu',
       'Menyampaikan lewat rekan kerja agar tidak terkesan menegur atasan',
     ],
-    jawaban: 1,
+    skor: [1, 5, 2, 1, 3],
     pembahasan:
       'Profesionalisme menuntut keberanian menyampaikan temuan secara **terbuka, berbasis bukti, dan dengan solusi**. Memperbaiki diam-diam menghilangkan jejak audit, dan menyampaikan lewat perantara justru memperbesar risiko salah paham.',
   },
@@ -43,7 +43,7 @@ export const bankTKP = [
       'Menggunakan data yang ada meski kurang lengkap',
       'Mencari data serupa dari sumber tidak resmi',
     ],
-    jawaban: 1,
+    skor: [2, 5, 2, 2, 1],
     pembahasan:
       'Jejaring kerja dibangun lewat **inisiatif menghubungi jalur resmi dengan tujuan yang jelas**. Ini menjaga profesionalisme sekaligus memastikan data yang diperoleh sah dan bisa dipertanggungjawabkan.',
   },
@@ -59,7 +59,7 @@ export const bankTKP = [
       'Mengirim data seadanya agar tenggat terpenuhi',
       'Mengeluh di grup kerja agar ada yang menangani',
     ],
-    jawaban: 1,
+    skor: [2, 5, 1, 1, 2],
     pembahasan:
       'Pilihan terbaik menggabungkan **solusi sementara yang aman, pelaporan resmi, dan pemulihan data**. Memakai akun rekan melanggar keamanan informasi, sedangkan mengirim data seadanya merusak kualitas.',
   },
@@ -75,7 +75,7 @@ export const bankTKP = [
       'Membatasi interaksi agar tidak terjadi kesalahpahaman',
       'Meminta diganti petugas dari daerah tersebut',
     ],
-    jawaban: 1,
+    skor: [1, 5, 1, 2, 2],
     pembahasan:
       'Keberhasilan pendataan sangat bergantung pada **pemahaman konteks budaya dan keterlibatan tokoh lokal**. Ini menurunkan penolakan responden dan meningkatkan kualitas jawaban.',
   },
@@ -91,7 +91,7 @@ export const bankTKP = [
       'Membalas dengan pesan yang lebih keras agar jera',
       'Menyebarkan ulang pesan itu untuk meminta pendapat orang lain',
     ],
-    jawaban: 1,
+    skor: [1, 5, 2, 1, 1],
     pembahasan:
       'Sikap yang tepat adalah **menegur secara santun, menegaskan dampak, dan mengeskalasi bila perlu**. Membalas dengan keras atau menyebarkan ulang justru memperluas penyebaran konten yang merusak.',
   },
@@ -107,7 +107,7 @@ export const bankTKP = [
       'Mengisi data berdasarkan perkiraan dari tetangga',
       'Melaporkan responden sebagai penghambat kegiatan',
     ],
-    jawaban: 1,
+    skor: [2, 5, 1, 1, 1],
     pembahasan:
       'Penolakan biasanya lahir dari **kekhawatiran yang belum terjawab**. Menjelaskan tujuan, menunjukkan identitas, dan memberi ruang waktu adalah cara yang etis dan efektif. Mengisi data dari perkiraan merusak integritas statistik.',
   },
@@ -123,7 +123,7 @@ export const bankTKP = [
       'Mengerjakan semuanya sekaligus agar cepat selesai',
       'Meminta rekan mengambil alih pekerjaan utama Anda',
     ],
-    jawaban: 1,
+    skor: [2, 5, 1, 2, 1],
     pembahasan:
       'Profesionalisme berarti **mengelola prioritas secara sadar dan berkomunikasi terbuka** ketika beban melebihi kapasitas. Menunda tanpa memberi tahu menciptakan risiko yang lebih besar.',
   },
@@ -139,7 +139,7 @@ export const bankTKP = [
       'Mengabaikan pesan hingga jam kerja berikutnya',
       'Meminta imbalan atas bantuan tersebut',
     ],
-    jawaban: 1,
+    skor: [2, 5, 2, 2, 1],
     pembahasan:
       'Jejaring kerja yang sehat bersifat **saling membantu namun terbatas dan terarah**. Membantu tanpa batas berisiko mengganggu pekerjaan utama; mengarahkan ke kanal resmi menjaga keberlanjutan.',
   },
@@ -155,7 +155,7 @@ export const bankTKP = [
       'Menyampaikan pendapat hanya kepada yang sepaham',
       'Meminta atasan menyeragamkan gaya komunikasi tim',
     ],
-    jawaban: 1,
+    skor: [2, 5, 1, 1, 1],
     pembahasan:
       'Tim yang beragam butuh **kesepakatan kerja yang eksplisit** dan sikap saling menghargai. Menyeragamkan gaya komunikasi mengabaikan nilai keberagaman dan biasanya tidak bertahan lama.',
   },
@@ -331,7 +331,7 @@ export const bankTKP = [
       'Mendekati pihak yang paling berpengaruh saja',
       'Menghindari komunikasi agar tidak salah bicara',
     ],
-    skor: [3, 5, 2, 1, 1],
+    skor: [2, 5, 2, 1, 1],
     pembahasan:
       'Jejaring tumbuh dari **inisiatif, pemahaman peran, dan kontribusi nyata**, bukan dari kedekatan dengan pihak berpengaruh.',
   },
@@ -427,7 +427,7 @@ export const bankTKP = [
       'Menyalahkan pengaturan bawaan aplikasi',
       'Menunggu ada pihak yang mengingatkan',
     ],
-    skor: [1, 5, 1, 1, 2],
+    skor: [1, 5, 1, 1, 1],
     pembahasan:
       'Insiden data ditangani dengan **membatasi dampak, melapor, dan memperbaiki prosedur**, bukan menutupi.',
   },
