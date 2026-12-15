@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SUBTES } from '../lib/seed.js'
+import { SUBTES } from '../lib/generator.js'
 import { catatSalah, belumPernahMuncul, tandaiMuncul } from '../lib/storage.js'
 import { bankSoal } from '../data/index.js'
 import Rumus from '../components/Rumus.jsx'
