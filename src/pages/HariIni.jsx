@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SUBTES, soalHarian, tanggalHariIni, benihHarian } from '../lib/seed.js'
 import { muatStreak, simpanStreak, stateAwal, centang, ringkasan, bisaFreeze, pakaiFreeze, harilengkap } from '../lib/streak.js'
-import { catatSalah, sudahJelajah, tandaiMuncul } from '../lib/storage.js'
+import { catatSalah, tandaiMuncul } from '../lib/storage.js'
 import { programKebugaran } from '../data/kebugaran.js'
 import { bankSoal } from '../data/index.js'
 
