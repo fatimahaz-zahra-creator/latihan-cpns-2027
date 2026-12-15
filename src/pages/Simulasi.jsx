@@ -1,108 +1,88 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { tanggalHariIni } from '../lib/seed.js'
 import { campurSoal } from '../lib/generator.js'
 import { catatSalah, tambahRiwayatSimulasi } from '../lib/storage.js'
 import { bankSoal } from '../data/index.js'
 
-const DURASI = 100 * 60 // detik
+const DURASI = 100 * 60 // 100 menit dalam detik
 
 export default function Simulasi() {
   const [mulai, setMulai] = useState(false)
-  const [sisa, setSisa] = useState(DURASI)
   const [soal, setSoal] = useState([])
   const [jawaban, setJawaban] = useState({})
-  const [selesai, setSelesai] = useState(false)
-
-  useEffect(() => {
-    if (!mulai || selesai) return
-    const t = setInterval(() => setSisa((s) => Math.max(0, s - 1)), 1000)
-    return () => clearInterval(t)
-  }, [mulai, selesai])
-
-  useEffect(() => {
-    if (mulai && sisa === 0 && !selesai) akhiri()
-  }, [sisa])
+  const [sisa, setSisa] = useState(DURASI)
+  const [selesai, setSelesai] = useState(null)
 
   function mulaiSimulasi() {
-    const komposisi = { twk: 30, tiu: 35, tkp: 45 }
-    const daftar = Object.entries(komposisi).flatMap(([subtes, n]) =>
-      campurSoal(n, subtes).map((s) => ({ ...s, subtes }))
-    )
-    setSoal(daftar)
+    const twk = campurSoal('twk', 30)
+    const tiu = campurSoal('tiu', 35)
+    const tkp = campurSoal('tkp', 45)
+    setSoal([...twk, ...tiu, ...tkp])
     setJawaban({})
     setSisa(DURASI)
+    setSelesai(null)
     setMulai(true)
-    setSelesai(false)
   }
 
   function akhiri() {
-    let benar = 0
-    const perSubtes = { twk: 0, tiu: 0, tkp: 0 }
-    soal.forEach((s) => {
-      if (jawaban[s.id] === s.jawaban) {
-        benar += 1
-        perSubtes[s.subtes] += 1
-      } else if (jawaban[s.id] !== undefined) {
-        catatSalah(s.id)
-      }
-    })
-    tambahRiwayatSimulasi({ tanggal: tanggalHariIni(), benar, total: soal.length, perSubtes })
-    setSelesai(true)
+    const benar = soal.filter((s) => jawaban[s.id] === s.jawaban).length
+    const salah = soal.filter((s) => jawaban[s.id] !== undefined && jawaban[s.id] !== s.jawaban)
+    salah.forEach((s) => catatSalah(s.id))
+    const hasil = { jenis: 'simulasi', tanggal: tanggalHariIni(), benar, total: soal.length }
+    tambahRiwayatSimulasi(hasil)
+    setSelesai(hasil)
+    setMulai(false)
   }
 
-  const menit = String(Math.floor(sisa / 60)).padStart(2, '0')
-  const detik = String(sisa % 60).padStart(2, '0')
-
-  if (!mulai) {
+  if (selesai) {
     return (
-      <div className="ruang">
-        <section className="kartu">
-          <strong>Simulasi CAT</strong>
-          <p>110 soal · 100 menit · TWK 30, TIU 35, TKP 45.</p>
-          <button className="tombol-utama" onClick={mulaiSimulasi}>Mulai simulasi</button>
-        </section>
+      <div className="kartu">
+        <strong>Simulasi selesai</strong>
+        <div style={{ marginTop: 8 }}>Benar {selesai.benar} dari {selesai.total} soal</div>
+        <button className="opsi" style={{ marginTop: 12, textAlign: 'center' }} onClick={mulaiSimulasi}>
+          Ulangi simulasi
+        </button>
       </div>
     )
   }
 
-  if (selesai) {
-    const benar = soal.filter((s) => jawaban[s.id] === s.jawaban).length
+  if (!mulai) {
     return (
-      <div className="ruang">
-        <section className="kartu">
-          <strong>Simulasi selesai</strong>
-          <p>Benar {benar} dari {soal.length} soal.</p>
-          <button className="tombol-utama" onClick={() => setMulai(false)}>Kembali</button>
-        </section>
+      <div className="kartu">
+        <strong>Simulasi CAT</strong>
+        <p style={{ fontSize: 14, color: '#374151' }}>
+          110 soal · 100 menit · TWK 30, TIU 35, TKP 45. Soal diacak setiap sesi.
+        </p>
+        <button className="opsi" style={{ textAlign: 'center', background: '#111827', color: '#fff' }} onClick={mulaiSimulasi}>
+          Mulai simulasi
+        </button>
       </div>
     )
   }
 
   return (
-    <div className="ruang">
-      <div className="baris-antara kartu">
-        <strong>Sisa waktu</strong>
-        <strong className="angka-besar">{menit}:{detik}</strong>
+    <div>
+      <div className="kartu" style={{ position: 'sticky', top: 0, zIndex: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <span>{Object.keys(jawaban).length}/{soal.length} dijawab</span>
+          <strong>{Math.floor(sisa / 60)}:{String(sisa % 60).padStart(2, '0')}</strong>
+        </div>
       </div>
-
       {soal.map((s, i) => (
-        <article key={s.id} className="kartu soal">
-          <p className="pertanyaan">{i + 1}. {s.soal}</p>
-          <div className="opsi">
-            {s.opsi.map((o, idx) => (
-              <button
-                key={idx}
-                className={jawaban[s.id] === idx ? 'opsi-btn dipilih' : 'opsi-btn'}
-                onClick={() => setJawaban((p) => ({ ...p, [s.id]: idx }))}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
-        </article>
+        <div key={s.id} className="kartu">
+          <div style={{ fontWeight: 600, marginBottom: 10 }}>{i + 1}. {s.soal}</div>
+          {s.opsi.map((o, idx) => (
+            <button key={idx}
+              className={jawaban[s.id] === idx ? 'opsi benar' : 'opsi'}
+              onClick={() => setJawaban((j) => ({ ...j, [s.id]: idx }))}>
+              {o}
+            </button>
+          ))}
+        </div>
       ))}
-
-      <button className="tombol-utama" onClick={akhiri}>Akhiri simulasi</button>
+      <button className="opsi" style={{ textAlign: 'center', background: '#111827', color: '#fff' }} onClick={akhiri}>
+        Akhiri simulasi
+      </button>
     </div>
   )
 }
