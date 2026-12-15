@@ -1,123 +1,70 @@
-import { useMemo } from 'react'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 
-// Urutan penting: pembuka terpanjang lebih dulu, baru yang pendek.
-const PEMBUKA = [
-  { buka: '\\[', tutup: '\\]', blok: true },
-  { buka: '\\(', tutup: '\\)', blok: false },
-  { buka: '$$', tutup: '$$', blok: true },
-  { buka: '$', tutup: '$', blok: false },
-]
+// Pecah teks menjadi potongan teks biasa dan potongan math.
+// Mendukung \( ... \) dan \[ ... \] serta $...$ sebagai cadangan.
+function pecah(teks) {
+  const hasil = []
+  const pola = /\\\((.+?)\\\)|\\\[(.+?)\\\]|\$([^$]+?)\$/gs
+  let akhir = 0
+  let m
 
-// Cari penutup yang kurung kurawalnya seimbang, mulai dari posisi setelah pembuka.
-function cariPenutup(teks, mulai, tutup) {
-  let j = mulai
-  let dalam = 0
-  while (j < teks.length) {
-    const c = teks[j]
-    if (c === '\\' && j + 1 < teks.length) {
-      j += 2
-      continue
+  while ((m = pola.exec(teks)) !== null) {
+    if (m.index > akhir) {
+      hasil.push({ math: false, isi: teks.slice(akhir, m.index) })
     }
-    if (c === '{') dalam += 1
-    else if (c === '}') dalam = Math.max(0, dalam - 1)
-    else if (dalam === 0 && teks.startsWith(tutup, j)) return j
-    j += 1
+    const isiMath = m[1] ?? m[2] ?? m[3] ?? ''
+    const display = m[2] !== undefined
+    hasil.push({ math: true, isi: isiMath, display })
+    akhir = m.index + m[0].length
   }
-  return -1
+
+  if (akhir < teks.length) {
+    hasil.push({ math: false, isi: teks.slice(akhir) })
+  }
+  return hasil
 }
 
-// Pecah teks jadi potongan biasa dan potongan rumus.
-export function pecah(teks) {
-  const sumber = String(teks ?? '')
-  const bagian = []
-  let teksBiasa = ''
-  let i = 0
-
-  const dorongTeks = () => {
-    if (teksBiasa) {
-      bagian.push({ rumus: false, isi: teksBiasa })
-      teksBiasa = ''
-    }
-  }
-
-  while (i < sumber.length) {
-    const cocok = PEMBUKA.find((p) => sumber.startsWith(p.buka, i))
-
-    if (!cocok) {
-      teksBiasa += sumber[i]
-      i += 1
-      continue
-    }
-
-    const mulaiIsi = i + cocok.buka.length
-    const akhir = cariPenutup(sumber, mulaiIsi, cocok.tutup)
-
-    if (akhir === -1) {
-      // Tanpa penutup: jangan telan sisa teks, cukup lewati pembukanya.
-      teksBiasa += sumber.slice(i, mulaiIsi)
-      i = mulaiIsi
-      continue
-    }
-
-    const isi = sumber.slice(mulaiIsi, akhir)
-    if (!isi.trim()) {
-      // "$ $" atau "\(\)" kosong: biarkan apa adanya, jangan render rumus kosong.
-      teksBiasa += sumber.slice(i, akhir + cocok.tutup.length)
-      i = akhir + cocok.tutup.length
-      continue
-    }
-
-    dorongTeks()
-    bagian.push({ rumus: true, isi, blok: cocok.blok })
-    i = akhir + cocok.tutup.length
-  }
-
-  dorongTeks()
-  return bagian
-}
-
-function renderRumus(isi, blok) {
+function renderMath(isi, display) {
   try {
     return katex.renderToString(isi, {
+      displayMode: display,
       throwOnError: false,
-      displayMode: blok,
       strict: false,
-      output: 'html',
-      trust: false,
     })
   } catch {
     return null
   }
 }
 
-export default function Rumus({ teks = '', blok: paksaBlok = false }) {
-  const bagian = useMemo(() => pecah(teks), [teks])
+export default function Rumus({ teks = '' }) {
+  if (typeof teks !== 'string' || teks === '') return null
 
-  if (!bagian.length) return null
+  const potongan = pecah(teks)
+
+  // Tidak ada math sama sekali: tampilkan apa adanya, tanpa KaTeX.
+  if (!potongan.some((p) => p.math)) {
+    return <span>{teks}</span>
+  }
 
   return (
-    <>
-      {bagian.map((b, i) => {
-        if (!b.rumus) return <span key={`t${i}`}>{b.isi}</span>
+    <span>
+      {potongan.map((p, i) => {
+        if (!p.math) return <span key={i}>{p.isi}</span>
 
-        const html = renderRumus(b.isi, b.blok || paksaBlok)
-        if (!html) return <span key={`g${i}`}>{b.isi}</span>
-
+        const html = renderMath(p.isi, p.display)
+        if (html === null) {
+          // KaTeX gagal: tampilkan rumus aslinya, jangan sampai hilang.
+          return <code key={i}>{p.isi}</code>
+        }
         return (
           <span
-            key={`r${i}`}
-            className={b.blok || paksaBlok ? 'rumus-blok' : 'rumus-inline'}
-            style={
-              b.blok || paksaBlok
-                ? { display: 'block', margin: '8px 0', overflowX: 'auto' }
-                : undefined
-            }
+            key={i}
+            style={p.display ? { display: 'block', margin: '8px 0' } : undefined}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )
       })}
-    </>
+    </span>
   )
 }
