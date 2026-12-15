@@ -69,7 +69,7 @@ export const bankTIU = [
     opsi: ['Gandum', 'Roti', 'Timbangan', 'Pabrik', 'Kemasan'],
     jawaban: 1,
     pembahasan:
-      'Data diolah menjadi informasi, sebagaimana tepung diolah menjadi **roti**. Gandungan adalah bahan mentah (setara data mentah), bukan hasil olahan. Hubungan yang dicari adalah bahan → hasil olahan.',
+      'Data diolah menjadi informasi, sebagaimana tepung diolah menjadi **roti**. Gandum adalah bahan mentah (setara data mentah), bukan hasil olahan. Hubungan yang dicari adalah bahan → hasil olahan.',
   },
   {
     id: 'tiu-007',
