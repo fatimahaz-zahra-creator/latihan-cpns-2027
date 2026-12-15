@@ -74,8 +74,12 @@ export default function Simulasi() {
 
   // Waktu habis: akhiri sekali saja.
   useEffect(() => {
-    if (mulai && sisa === 0 && !selesai) akhiri()
+    if (mulai && sisa === 0 && !selesai) {
+      akhiri(soal, jawaban)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sisa, mulai, selesai])
+
 
   if (selesai) {
     const p = selesai.perSubtes || {}
