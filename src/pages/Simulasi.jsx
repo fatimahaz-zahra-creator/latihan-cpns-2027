@@ -14,9 +14,9 @@ export default function Simulasi() {
   const [selesai, setSelesai] = useState(null)
 
   function mulaiSimulasi() {
-    const twk = campurSoal('twk', 30)
-    const tiu = campurSoal('tiu', 35)
-    const tkp = campurSoal('tkp', 45)
+    const twk = campurSoal(30, 'twk')
+    const tiu = campurSoal(35, 'tiu')
+    const tkp = campurSoal(45, 'tkp')
     setSoal([...twk, ...tiu, ...tkp])
     setJawaban({})
     setSisa(DURASI)
@@ -86,3 +86,9 @@ export default function Simulasi() {
     </div>
   )
 }
+
+useEffect(() => {
+  if (!mulai || selesai) return
+  const t = setInterval(() => setSisa((s) => (s > 0 ? s - 1 : 0)), 1000)
+  return () => clearInterval(t)
+}, [mulai, selesai])
