@@ -1,114 +1,49 @@
-import { tanggalHariIni, tanggalHariIniMinus, selisihHari } from './seed.js'
+const KUNCI_STREAK = 'cpns.streak'
+const KUNCI_FREEZE = 'cpns.freeze'
 
-const KUNCI = 'cpns2027:streak'
-
-export function stateAwal(tanggal = tanggalHariIni()) {
-  return {
-    tanggal,
-    terpanjang: 0,
-    bekuTersisa: 1,
-    bekuMinggu: mingguDari(tanggal),
-    tantangan: {},
-  }
-}
-
-export function mingguDari(iso) {
-  const d = new Date(iso + 'T00:00:00')
-  const awal = new Date(d.getFullYear(), 0, 1)
-  return Math.floor((d - awal) / 604800000)
+export function stateAwal(tanggal) {
+  return { terakhir: tanggal, panjang: 0, terpanjang: 0, freeze: 1 }
 }
 
 export function muatStreak() {
   try {
-    const raw = localStorage.getItem(KUNCI)
-    if (!raw) return stateAwal()
-    const data = JSON.parse(raw)
-    return normalisasi(data)
+    const mentah = localStorage.getItem(KUNCI_STREAK)
+    return mentah ? JSON.parse(mentah) : null
   } catch {
-    return stateAwal()
+    return null
   }
-}
-
-function normalisasi(data) {
-  const hariIni = tanggalHariIni()
-  const mingguIni = mingguDari(hariIni)
-  const dasar = stateAwal(hariIni)
-  const gabung = { ...dasar, ...data, tanggal: hariIni }
-
-  if (data.bekuMinggu !== mingguIni) {
-    gabung.bekuTersisa = 1
-    gabung.bekuMinggu = mingguIni
-  }
-
-  if (data.tanggal && data.tanggal !== hariIni) {
-    const beda = selisihHari(hariIni, data.tanggal)
-    if (beda > 1) {
-      gabung.terpanjang = data.terpanjang || 0
-    }
-  }
-
-  return gabung
 }
 
 export function simpanStreak(state) {
   try {
-    localStorage.setItem(KUNCI, JSON.stringify(state))
+    localStorage.setItem(KUNCI_STREAK, JSON.stringify(state))
   } catch {
-    /* penyimpanan penuh atau diblokir */
+    /* abaikan */
   }
 }
 
-export function hitungStreak(state) {
-  const hariIni = tanggalHariIni()
-  const kemarin = tanggalHariIniMinus(1)
-  const t = state?.tanggal
-  if (!t) return 0
-  if (t === hariIni) return 1
-  if (t === kemarin) return 1
-  return 0
-}
-
-export function catatHarian(state, tanggal = tanggalHariIni()) {
-  const s = { ...state }
-  const kemarin = tanggalHariIniMinus(1)
-
-  if (s.tanggal === tanggal) {
-    return s
+export function centang(tanggal, state) {
+  if (!state) return { ...stateAwal(tanggal), panjang: 1, terpanjang: 1 }
+  if (state.terakhir === tanggal) return state
+  const panjang = state.panjang + 1
+  return {
+    ...state,
+    terakhir: tanggal,
+    panjang,
+    terpanjang: Math.max(state.terpanjang || 0, panjang),
   }
-
-  if (s.tanggal === kemarin) {
-    s.terpanjang = (s.terpanjang || 0) + 1
-  } else if (s.tanggal && s.bekuTersisa > 0) {
-    s.bekuTersisa -= 1
-    s.terpanjang = (s.terpanjang || 0) + 1
-  } else {
-    s.terpanjang = 1
-  }
-
-  s.tanggal = tanggal
-  return s
-}
-
-export function pakaiFreeze(state) {
-  if (!state || state.bekuTersisa <= 0) return state
-  return { ...state, bekuTersisa: state.bekuTersisa - 1 }
 }
 
 export function bisaFreeze(state) {
-  return !!state && state.bekuTersisa > 0
+  return state && state.freeze > 0
 }
 
-export function centangKebugaran(state, minggu, subtes) {
-  const s = { ...state, tantangan: { ...(state.tantangan || {}) } }
-  const kunci = String(minggu)
-  const daftar = new Set(s.tantangan[kunci] || [])
-  daftar.add(subtes)
-  s.tantangan[kunci] = Array.from(daftar)
-  return s
+export function pakaiFreeze(state) {
+  if (!state || state.freeze <= 0) return state
+  return { ...state, freeze: state.freeze - 1, terakhir: new Date().toISOString().slice(0, 10) }
 }
 
-export function ringkasan(state, minggu) {
-  const kunci = String(minggu)
-  const selesai = (state?.tantangan?.[kunci] || []).length
-  return { selesai, total: 4, persen: Math.min(100, Math.round((selesai / 4) * 100)) }
+export function harilenGkap(state, tanggal) {
+  if (!state) return true
+  return state.terakhir !== tanggal
 }
