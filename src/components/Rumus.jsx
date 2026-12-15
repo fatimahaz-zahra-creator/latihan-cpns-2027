@@ -1,7 +1,7 @@
 // Renderer rumus ringan tanpa dependensi eksternal.
 // Mendukung: \( ... \) inline, \[ ... \] display, $...$ inline,
-// \dfrac/\frac, \sqrt, pangkat, indeks, \times \div \pm, \leq \geq \neq,
-// \Rightarrow \lnot \ldots \%, dan **tebal**.
+// \dfrac/\frac/\tfrac, \sqrt, pangkat, indeks, \times \div \pm, \leq \geq \neq,
+// \Rightarrow \lnot \ldots \%, \text/\mathrm/\operatorname, dan **tebal**.
 
 const PECAH = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$/g
 
@@ -34,6 +34,7 @@ const SIMBOL = {
   '\\approx': '≈',
   '\\Rightarrow': '⇒',
   '\\rightarrow': '→',
+  '\\to': '→',
   '\\lnot': '¬',
   '\\neg': '¬',
   '\\land': '∧',
@@ -49,6 +50,9 @@ const SIMBOL = {
   '\\ ': ' ',
 }
 
+// Perintah yang isinya cuma teks biasa: \text{...}, \mathrm{...}, \operatorname{...}
+const TEKS_PERINTAH = /^\\(?:text|mathrm|operatorname|mathbf|textbf)\b/
+
 // Pecah isi rumus jadi token: {t:'teks'|'frac'|'sqrt'|'sup'|'sub', ...}
 function token(isi) {
   const out = []
@@ -62,13 +66,12 @@ function token(isi) {
   // Ambil satu grup { ... } mulai dari posisi i (i menunjuk ke '{')
   const ambilGrup = () => {
     if (isi[i] !== '{') {
-      // satu karakter saja
       const c = isi[i] || ''
       i += 1
       return c
     }
     let depth = 0
-    let mulai = i + 1
+    const mulai = i + 1
     for (; i < isi.length; i += 1) {
       if (isi[i] === '{') depth += 1
       else if (isi[i] === '}') {
@@ -82,12 +85,14 @@ function token(isi) {
   while (i < isi.length) {
     const sisa = isi.slice(i)
 
-    // \dfrac{a}{b} atau \frac{a}{b}
-    const mFrac = sisa.match(/^\\d?frac/)
+    // \frac{a}{b}, \dfrac{a}{b}, \tfrac{a}{b}
+    const mFrac = sisa.match(/^\\[dt]?frac\b/)
     if (mFrac) {
       flush()
       i += mFrac[0].length
+      while (isi[i] === ' ') i += 1
       const atas = ambilGrup()
+      while (isi[i] === ' ') i += 1
       const bawah = ambilGrup()
       out.push({ t: 'frac', atas, bawah })
       continue
@@ -97,8 +102,18 @@ function token(isi) {
     if (sisa.startsWith('\\sqrt')) {
       flush()
       i += 5
+      while (isi[i] === ' ') i += 1
       const dalam = ambilGrup()
       out.push({ t: 'sqrt', v: dalam })
+      continue
+    }
+
+    // \text{...} / \mathrm{...} / \operatorname{...} -> teks biasa
+    const mTeks = sisa.match(TEKS_PERINTAH)
+    if (mTeks) {
+      i += mTeks[0].length
+      while (isi[i] === ' ') i += 1
+      buf += ambilGrup()
       continue
     }
 
@@ -107,6 +122,7 @@ function token(isi) {
       flush()
       const jenis = isi[i] === '^' ? 'sup' : 'sub'
       i += 1
+      while (isi[i] === ' ') i += 1
       const v = ambilGrup()
       out.push({ t: jenis, v })
       continue
