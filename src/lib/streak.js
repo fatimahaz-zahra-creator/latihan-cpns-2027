@@ -74,7 +74,7 @@ export function pakaiFreeze(s, tanggal) {
     ...s,
     freezeTerpakai: s.mingguFreeze === m ? (s.freezeTerpakai || 0) + 1 : 1,
     mingguFreeze: m,
-    terakhir: s.terakhir, // streak tidak bertambah, hanya tidak putus
+    terakhir: tanggal,
   }
 }
 
