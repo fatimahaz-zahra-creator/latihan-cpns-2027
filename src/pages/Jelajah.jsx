@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { SUBTES } from '../lib/seed.js'
 import { catatSalah, belumPernahMuncul, tandaiMuncul } from '../lib/storage.js'
 import { bankSoal } from '../data/index.js'
+import Rumus from '../components/Rumus.jsx'
 
 const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
 
@@ -15,9 +16,14 @@ export default function Jelajah() {
   function mulai() {
     let pool = bankSoal.filter((s) => s.subtes === subtes)
     if (hanyaBaru) pool = pool.filter((s) => belumPernahMuncul(s.id))
-    const acak = [...pool].sort(() => Math.random() - 0.5).slice(0, jumlah)
-    tandaiMuncul(acak.map((s) => s.id))
-    setDaftar(acak)
+    const acak = [...pool]
+    for (let i = acak.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[acak[i], acak[j]] = [acak[j], acak[i]]
+    }
+    const pilihSoal = acak.slice(0, jumlah)
+    tandaiMuncul(pilihSoal.map((s) => s.id))
+    setDaftar(pilihSoal)
     setJawaban({})
   }
 
@@ -31,9 +37,12 @@ export default function Jelajah() {
     <div>
       <div style={{ display: 'flex', gap: 6, marginBottom: 12, overflowX: 'auto' }}>
         {SUBTES.map((s) => (
-          <button key={s} onClick={() => { setSubtes(s); setDaftar([]) }}
+          <button
+            key={s}
+            onClick={() => { setSubtes(s); setDaftar([]); setJawaban({}) }}
             className={s === subtes ? 'opsi benar' : 'opsi'}
-            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0 }}>
+            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0, flexShrink: 0 }}
+          >
             {LABEL[s]}
           </button>
         ))}
@@ -42,18 +51,29 @@ export default function Jelajah() {
       <div className="kartu">
         <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
           {[10, 25, 50].map((n) => (
-            <button key={n} onClick={() => setJumlah(n)}
+            <button
+              key={n}
+              onClick={() => setJumlah(n)}
               className={n === jumlah ? 'opsi benar' : 'opsi'}
-              style={{ width: 'auto', padding: '6px 12px', marginBottom: 0 }}>
+              style={{ width: 'auto', padding: '6px 12px', marginBottom: 0 }}
+            >
               {n} soal
             </button>
           ))}
         </div>
         <label style={{ fontSize: 14 }}>
-          <input type="checkbox" checked={hanyaBaru} onChange={(e) => setHanyaBaru(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={hanyaBaru}
+            onChange={(e) => setHanyaBaru(e.target.checked)}
+          />
           {' '}Hanya soal yang belum pernah muncul
         </label>
-        <button className="opsi" style={{ marginTop: 10, textAlign: 'center', background: '#111827', color: '#fff' }} onClick={mulai}>
+        <button
+          className="opsi"
+          style={{ marginTop: 10, textAlign: 'center', background: '#111827', color: '#fff' }}
+          onClick={mulai}
+        >
           Tampilkan
         </button>
       </div>
@@ -70,7 +90,9 @@ export default function Jelajah() {
         const dipilih = jawaban[soal.id]
         return (
           <div key={soal.id} className="kartu">
-            <div style={{ fontWeight: 600, marginBottom: 10 }}>{i + 1}. {soal.soal}</div>
+            <div style={{ fontWeight: 600, marginBottom: 10 }}>
+              {i + 1}. <Rumus teks={soal.soal} />
+            </div>
             {soal.opsi.map((o, idx) => {
               let kelas = 'opsi'
               if (dipilih !== undefined) {
@@ -78,13 +100,20 @@ export default function Jelajah() {
                 else if (idx === dipilih) kelas += ' salah'
               }
               return (
-                <button key={idx} className={kelas} onClick={() => pilih(soal, idx)} disabled={dipilih !== undefined}>
-                  {o}
+                <button
+                  key={idx}
+                  className={kelas}
+                  onClick={() => pilih(soal, idx)}
+                  disabled={dipilih !== undefined}
+                >
+                  <Rumus teks={o} />
                 </button>
               )
             })}
             {dipilih !== undefined && (
-              <div style={{ fontSize: 13, color: '#374151', marginTop: 8 }}>{soal.pembahasan}</div>
+              <div style={{ fontSize: 13, color: '#374151', marginTop: 8 }}>
+                <Rumus teks={soal.pembahasan} />
+              </div>
             )}
           </div>
         )
