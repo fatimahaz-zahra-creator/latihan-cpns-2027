@@ -4,6 +4,7 @@ function acak(arr) {
   return arr[Math.floor(Math.random() * arr.length)]
 }
 
+// Fisher-Yates. benih null = acak sungguhan; angka = deterministik.
 function kocok(arr, benihAwal = null) {
   const disalin = [...arr]
   let benih = benihAwal
@@ -12,7 +13,9 @@ function kocok(arr, benihAwal = null) {
     if (benih === null) {
       j = Math.floor(Math.random() * (i + 1))
     } else {
-      benih = (benih * 1103515245 + 12345) % 2147483647
+      // Park-Miller: benih harus 1..2147483646, jangan sampai 0
+      benih = (benih * 48271) % 2147483647
+      if (benih <= 0) benih += 2147483646
       j = benih % (i + 1)
     }
     ;[disalin[i], disalin[j]] = [disalin[j], disalin[i]]
@@ -24,24 +27,30 @@ function sumberUntuk(subtes) {
   return subtes && BANK_PER_SUBTES[subtes] ? BANK_PER_SUBTES[subtes] : BANK
 }
 
+// Selalu tempelkan subtes ke tiap soal, supaya hilir bisa menghitung per subtes.
 export function campurSoal(n = 10, subtes = null) {
-  const disalin = kocok(sumberUntuk(subtes))
-  return disalin.slice(0, Math.min(n, disalin.length))
+  const sumber = sumberUntuk(subtes)
+  return kocok(sumber)
+    .slice(0, Math.min(n, sumber.length))
+    .map((s) => ({ ...s, subtes: s.subtes || subtes }))
 }
 
 export function soalHarian(tanggal, n = 15, subtes = null) {
   // benih deterministik per tanggal: soal harian sama sepanjang hari
-  let benih = 0
+  let benih = 1
   for (const ch of tanggal) benih = (benih * 31 + ch.charCodeAt(0)) % 2147483647
-  const disalin = kocok(sumberUntuk(subtes), benih)
-  return disalin.slice(0, Math.min(n, disalin.length))
+  if (benih <= 0) benih = 1
+  const sumber = sumberUntuk(subtes)
+  return kocok(sumber, benih)
+    .slice(0, Math.min(n, sumber.length))
+    .map((s) => ({ ...s, subtes: s.subtes || subtes }))
 }
 
 export const KOMPOSISI_CAT = { twk: 30, tiu: 35, tkp: 45 }
 
 export function simulasiCAT() {
   return Object.entries(KOMPOSISI_CAT).flatMap(([subtes, jumlah]) =>
-    campurSoal(jumlah, subtes).map((s) => ({ ...s, subtes }))
+    campurSoal(jumlah, subtes)
   )
 }
 
