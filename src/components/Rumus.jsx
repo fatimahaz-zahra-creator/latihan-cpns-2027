@@ -4,24 +4,72 @@ import 'katex/dist/katex.min.css'
 // Pecah teks jadi potongan biasa dan potongan rumus.
 // Didukung: \( ... \), \[ ... \], $...$, dan $$...$$
 function pecah(teks) {
-  const pola = /\\\[(.+?)\\\]|\\\((.+?)\\\)|\$\$(.+?)\$\$|\$(.+?)\$/gs
   const bagian = []
-  let akhir = 0
-  let m
-  while ((m = pola.exec(teks)) !== null) {
-    if (m.index > akhir) {
-      bagian.push({ rumus: false, isi: teks.slice(akhir, m.index) })
+  let i = 0
+  let teksBiasa = ''
+
+  const buangTeksBiasa = () => {
+    if (teksBiasa) {
+      bagian.push({ rumus: false, isi: teksBiasa })
+      teksBiasa = ''
     }
-    const isi = m[1] ?? m[2] ?? m[3] ?? m[4] ?? ''
-    const blok = m[1] !== undefined || m[3] !== undefined
-    bagian.push({ rumus: true, isi, blok })
-    akhir = pola.lastIndex
   }
-  if (akhir < teks.length) {
-    bagian.push({ rumus: false, isi: teks.slice(akhir) })
+
+  while (i < teks.length) {
+    let pembuka = null
+    let penutup = null
+    let blok = false
+
+    if (teks.startsWith('\\[', i)) {
+      pembuka = 2; penutup = '\\]'; blok = true
+    } else if (teks.startsWith('\\(', i)) {
+      pembuka = 2; penutup = '\\)'; blok = false
+    } else if (teks.startsWith('$$', i)) {
+      pembuka = 2; penutup = '$$'; blok = true
+    } else if (teks[i] === '$') {
+      pembuka = 1; penutup = '$'; blok = false
+    }
+
+    if (!pembuka) {
+      teksBiasa += teks[i]
+      i += 1
+      continue
+    }
+
+    // cari penutup yang kurung kurawalnya seimbang
+    let j = i + pembuka
+    let dalam = 0
+    let ketemu = -1
+    while (j < teks.length) {
+      const c = teks[j]
+      if (c === '\\' && j + 1 < teks.length) {
+        j += 2
+        continue
+      }
+      if (c === '{') dalam += 1
+      else if (c === '}') dalam -= 1
+      else if (dalam === 0 && teks.startsWith(penutup, j)) {
+        ketemu = j
+        break
+      }
+      j += 1
+    }
+
+    if (ketemu === -1) {
+      // tidak ada penutup — biarkan sebagai teks biasa
+      teksBiasa += teks.slice(i)
+      break
+    }
+
+    buangTeksBiasa()
+    bagian.push({ rumus: true, isi: teks.slice(i + pembuka, ketemu), blok })
+    i = ketemu + penutup.length
   }
+
+  buangTeksBiasa()
   return bagian
 }
+
 
 export default function Rumus({ teks = '' }) {
   if (!teks) return null
