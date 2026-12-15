@@ -6,7 +6,7 @@ import Jelajah from './pages/Jelajah.jsx'
 import Progres from './pages/Progres.jsx'
 
 const HALAMAN = [
-  { key: 'hariini', label: 'HariIni', komponen: HariIni, icon: '📅' },
+  { key: 'hariini', label: 'Hari Ini', komponen: HariIni, icon: '📅' },
   { key: 'latihan', label: 'Latihan', komponen: Latihan, icon: '✍️' },
   { key: 'simulasi', label: 'Simulasi', komponen: Simulasi, icon: '⏱️' },
   { key: 'jelajah', label: 'Jelajah', komponen: Jelajah, icon: '🔍' },
