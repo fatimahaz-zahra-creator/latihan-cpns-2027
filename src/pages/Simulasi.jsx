@@ -5,6 +5,7 @@ import { catatSalah, tambahRiwayatSimulasi } from '../lib/storage.js'
 import Rumus from '../components/Rumus.jsx'
 
 const DURASI = 100 * 60 // 100 menit dalam detik
+const JUMLAH = { twk: 30, tiu: 35, tkp: 45 }
 
 export default function Simulasi() {
   const [mulai, setMulai] = useState(false)
@@ -12,13 +13,17 @@ export default function Simulasi() {
   const [jawaban, setJawaban] = useState({})
   const [sisa, setSisa] = useState(DURASI)
   const [selesai, setSelesai] = useState(null)
-  const batasWaktu = useRef(0) // epoch ms kapan waktu habis
+  const batasWaktu = useRef(0)
   const sudahAkhir = useRef(false)
 
   function mulaiSimulasi() {
-    const twk = campurSoal(30, 'twk')
-    const tiu = campurSoal(35, 'tiu')
-    const tkp = campurSoal(45, 'tkp')
+    const twk = campurSoal(JUMLAH.twk, 'twk')
+    const tiu = campurSoal(JUMLAH.tiu, 'tiu')
+    const tkp = campurSoal(JUMLAH.tkp, 'tkp')
+    if (twk.length < JUMLAH.twk || tiu.length < JUMLAH.tiu || tkp.length < JUMLAH.tkp) {
+      alert('Bank soal belum cukup untuk memulai simulasi 110 soal.')
+      return
+    }
     setSoal([...twk, ...tiu, ...tkp])
     setJawaban({})
     setSisa(DURASI)
@@ -37,23 +42,32 @@ export default function Simulasi() {
       .filter((s) => jwb[s.id] !== undefined && jwb[s.id] !== s.jawaban)
       .forEach((s) => catatSalah(s.id))
 
+    // Skor per subtes (benar x 5)
+    const perSubtes = {}
+    for (const sub of Object.keys(JUMLAH)) {
+      const benarSub = daftar.filter(
+        (s) => s.subtes === sub && jwb[s.id] === s.jawaban
+      ).length
+      perSubtes[sub] = benarSub * 5
+    }
+
     const hasil = {
       jenis: 'simulasi',
       tanggal: tanggalHariIni(),
       benar,
       total: daftar.length,
+      perSubtes,
     }
     tambahRiwayatSimulasi(hasil)
     setSelesai(hasil)
     setMulai(false)
   }
 
-  // Timer berbasis jam dinding, jadi tetap akurat walau tab di-background.
+  // Timer berbasis jam dinding: tetap akurat walau tab di-background.
   useEffect(() => {
     if (!mulai || selesai) return
     const t = setInterval(() => {
-      const sisaDetik = Math.max(0, Math.round((batasWaktu.current - Date.now()) / 1000))
-      setSisa(sisaDetik)
+      setSisa(Math.max(0, Math.round((batasWaktu.current - Date.now()) / 1000)))
     }, 500)
     return () => clearInterval(t)
   }, [mulai, selesai])
@@ -64,11 +78,15 @@ export default function Simulasi() {
   }, [sisa, mulai, selesai])
 
   if (selesai) {
+    const p = selesai.perSubtes || {}
     return (
       <div className="kartu">
         <strong>Simulasi selesai</strong>
         <div style={{ marginTop: 8 }}>
-          Benar {selesai.benar} dari {selesai.total} soal
+          Benar {selesai.benar} dari {selesai.total} soal · skor {selesai.benar * 5}
+        </div>
+        <div style={{ fontSize: 13, color: '#374151', marginTop: 8, lineHeight: 1.7 }}>
+          TWK {p.twk ?? 0}/150 · TIU {p.tiu ?? 0}/175 · TKP {p.tkp ?? 0}/225
         </div>
         <button
           className="opsi"
