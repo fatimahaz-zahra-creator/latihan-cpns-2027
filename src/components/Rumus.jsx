@@ -18,11 +18,10 @@ function render(isi, displayMode) {
 export default function Rumus({ teks }) {
   if (teks === null || teks === undefined) return null
   const sumber = String(teks)
-
+  const POLA_RUMUS = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$/g
   const hasil = []
   let posisi = 0
   let m
-  POLA_RUMUS.lastIndex = 0
 
   while ((m = POLA_RUMUS.exec(sumber)) !== null) {
     if (m.index > posisi) {
