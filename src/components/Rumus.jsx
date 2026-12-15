@@ -1,7 +1,6 @@
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 
-// Pecah teks jadi bagian biasa dan bagian rumus \( ... \) atau \[ ... \]
 export default function Rumus({ teks = '' }) {
   const bagian = String(teks).split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g)
 
