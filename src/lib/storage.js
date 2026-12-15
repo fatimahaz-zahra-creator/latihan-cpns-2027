@@ -1,10 +1,13 @@
-const PREFIX = 'cpns2027:'
+const KUNCI = {
+  salah: 'cpns.salah',
+  riwayat: 'cpns.riwayat',
+  muncul: 'cpns.muncul',
+}
 
 function baca(kunci, bawaan) {
   try {
-    const raw = localStorage.getItem(PREFIX + kunci)
-    if (!raw) return bawaan
-    return JSON.parse(raw)
+    const mentah = localStorage.getItem(kunci)
+    return mentah ? JSON.parse(mentah) : bawaan
   } catch {
     return bawaan
   }
@@ -12,112 +15,69 @@ function baca(kunci, bawaan) {
 
 function tulis(kunci, nilai) {
   try {
-    localStorage.setItem(PREFIX + kunci, JSON.stringify(nilai))
-    return true
+    localStorage.setItem(kunci, JSON.stringify(nilai))
   } catch {
-    return false
+    /* kuota penuh — abaikan */
   }
 }
 
-export function catatSalah(soalId, subtes) {
-  const data = baca('salah', {})
-  data[soalId] = {
-    subtes,
-    terakhir: new Date().toISOString(),
-    jumlah: (data[soalId]?.jumlah || 0) + 1,
+export function catatSalah(id) {
+  const daftar = baca(KUNCI.salah, [])
+  if (!daftar.includes(id)) {
+    daftar.push(id)
+    tulis(KUNCI.salah, daftar)
   }
-  tulis('salah', data)
-  return data
 }
 
 export function bacaSoalSalah() {
-  const data = baca('salah', {})
-  return Object.keys(data).map((id) => ({ id, ...data[id] }))
+  return baca(KUNCI.salah, [])
 }
 
-export function hapusSalah(soalId) {
-  const data = baca('salah', {})
-  delete data[soalId]
-  tulis('salah', data)
-  return data
+export function hapusSalah(id) {
+  tulis(KUNCI.salah, baca(KUNCI.salah, []).filter((x) => x !== id))
 }
 
 export function muatJelajah() {
-  return baca('jelajah', {})
+  return baca(KUNCI.muncul, [])
 }
 
-export function tandaiMuncul(soalId) {
-  const data = baca('jelajah', {})
-  data[soalId] = (data[soalId] || 0) + 1
-  tulis('jelajah', data)
-  return data
+export function tandaiMuncul(ids) {
+  const set = new Set(baca(KUNCI.muncul, []))
+  ids.forEach((id) => set.add(id))
+  tulis(KUNCI.muncul, [...set])
 }
 
-export function belumPernahMuncul(soalId) {
-  const data = baca('jelajah', {})
-  return !data[soalId]
+export function belumPernahMuncul(id) {
+  return !baca(KUNCI.muncul, []).includes(id)
 }
 
-export function tambahRiwayatSimulasi(entri) {
-  const data = baca('simulasi', [])
-  data.unshift({ ...entri, waktu: new Date().toISOString() })
-  tulis('simulasi', data.slice(0, 30))
-  return data
+export function tambahRiwayatSimulasi(hasil) {
+  const daftar = baca(KUNCI.riwayat, [])
+  daftar.unshift({ ...hasil, waktu: new Date().toISOString() })
+  tulis(KUNCI.riwayat, daftar.slice(0, 30))
 }
 
 export function bacaRiwayatSimulasi() {
-  return baca('simulasi', [])
+  return baca(KUNCI.riwayat, [])
 }
 
 export function bacaRiwayat() {
-  return baca('harian', [])
+  return baca(KUNCI.riwayat, [])
 }
 
-export function tambahRiwayatHarian(entri) {
-  const data = baca('harian', [])
-  const tanpaHariIni = data.filter((d) => d.tanggal !== entri.tanggal)
-  tanpaHariIni.unshift(entri)
-  tulis('harian', tanpaHariIni.slice(0, 90))
-  return tanpaHariIni
+export function eksporBackup() {
+  return JSON.stringify({
+    versi: 1,
+    salah: baca(KUNCI.salah, []),
+    riwayat: baca(KUNCI.riwayat, []),
+    muncul: baca(KUNCI.muncul, []),
+  })
 }
 
-export function simpanProgres(subtes, benar, total) {
-  const data = baca('progres', {})
-  const lama = data[subtes] || { benar: 0, total: 0 }
-  data[subtes] = { benar: lama.benar + benar, total: lama.total + total }
-  tulis('progres', data)
-  return data
-}
-
-export function bacaProgres() {
-  return baca('progres', {})
-}
-
-export function eksporSemua() {
-  const hasil = {}
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i)
-      if (k && k.startsWith(PREFIX)) {
-        hasil[k] = localStorage.getItem(k)
-      }
-    }
-  } catch {
-    /* diabaikan */
-  }
-  return { versi: 1, dibuat: new Date().toISOString(), data: hasil }
-}
-
-export function imporSemua(paket) {
-  if (!paket || !paket.data) return false
-  try {
-    Object.keys(paket.data).forEach((k) => {
-      if (k.startsWith(PREFIX)) {
-        localStorage.setItem(k, paket.data[k])
-      }
-    })
-    return true
-  } catch {
-    return false
-  }
+export function imporBackup(teks) {
+  const data = JSON.parse(teks)
+  if (data.salah) tulis(KUNCI.salah, data.salah)
+  if (data.riwayat) tulis(KUNCI.riwayat, data.riwayat)
+  if (data.muncul) tulis(KUNCI.muncul, data.muncul)
+  return true
 }
