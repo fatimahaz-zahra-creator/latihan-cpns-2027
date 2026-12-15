@@ -3,7 +3,8 @@ import { bankSoal } from '../data/index.js'
 export const SUBTES = ['twk', 'tiu', 'tkp', 'skb']
 
 export function tanggalHariIni() {
-  return new Date().toISOString().slice(0, 10)
+  const d = new Date(Date.now() + 7 * 60 * 60 * 1000)
+  return d.toISOString().slice(0, 10)
 }
 
 // Benih harian: sama sepanjang hari, berubah tiap tanggal
@@ -34,6 +35,3 @@ export function soalHarian(subtes, tanggal, jumlah = 3) {
   }
   return salinan.slice(0, jumlah)
 }
-
-export function setSoalHarian() {}
-export function benihHarianLain() {}
