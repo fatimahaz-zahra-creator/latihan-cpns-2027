@@ -1,61 +1,73 @@
 import { useState } from 'react'
 import { SUBTES } from '../lib/seed.js'
 import { campurSoal } from '../lib/generator.js'
-import { catatSalah, tandaiMuncul } from '../lib/storage.js'
+import { catatSalah } from '../lib/storage.js'
+
+const LABEL = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP', skb: 'SKB' }
 
 export default function Latihan() {
   const [subtes, setSubtes] = useState('twk')
-  const [soal, setSoal] = useState(() => campurSoal(10, 'twk'))
+  const [daftar, setDaftar] = useState([])
   const [jawaban, setJawaban] = useState({})
 
-  function gantiSubtes(s) {
-    setSubtes(s)
-    setSoal(campurSoal(10, s))
+  function mulai() {
+    setDaftar(campurSoal(subtes, 10))
     setJawaban({})
   }
 
-  function pilih(id, idx, benar) {
-    setJawaban((p) => ({ ...p, [id]: idx }))
-    if (idx !== benar) catatSalah(id)
-    tandaiMuncul([id])
+  function pilih(soal, idx) {
+    if (jawaban[soal.id] !== undefined) return
+    setJawaban((j) => ({ ...j, [soal.id]: idx }))
+    if (idx !== soal.jawaban) catatSalah(soal.id)
   }
 
+  const benar = daftar.filter((s) => jawaban[s.id] === s.jawaban).length
+
   return (
-    <div className="ruang">
-      <div className="tab-subtes">
+    <div>
+      <div style={{ display: 'flex', gap: 6, marginBottom: 12, overflowX: 'auto' }}>
         {SUBTES.map((s) => (
-          <button key={s} className={s === subtes ? 'tab aktif' : 'tab'} onClick={() => gantiSubtes(s)}>
-            {s.toUpperCase()}
+          <button key={s} onClick={() => { setSubtes(s); setDaftar([]) }}
+            className={s === subtes ? 'opsi benar' : 'opsi'}
+            style={{ width: 'auto', padding: '8px 14px', marginBottom: 0 }}>
+            {LABEL[s]}
           </button>
         ))}
       </div>
 
-      {soal.map((s, i) => (
-        <article key={s.id} className="kartu soal">
-          <p className="pertanyaan">{i + 1}. {s.soal}</p>
-          <div className="opsi">
-            {s.opsi.map((o, idx) => (
-              <button
-                key={idx}
-                className={jawaban[s.id] === idx ? 'opsi-btn dipilih' : 'opsi-btn'}
-                onClick={() => pilih(s.id, idx, s.jawaban)}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
-          {jawaban[s.id] !== undefined && (
-            <div className={jawaban[s.id] === s.jawaban ? 'pembahasan benar' : 'pembahasan salah'}>
-              <strong>{jawaban[s.id] === s.jawaban ? 'Benar' : 'Belum tepat'}</strong>
-              <p>{s.pembahasan}</p>
-            </div>
-          )}
-        </article>
-      ))}
-
-      <button className="tombol-utama" onClick={() => gantiSubtes(subtes)}>
-        Ganti set soal
+      <button className="opsi" style={{ textAlign: 'center', background: '#111827', color: '#fff' }} onClick={mulai}>
+        Mulai 10 soal {LABEL[subtes]}
       </button>
+
+      {daftar.length > 0 && (
+        <div style={{ fontSize: 13, color: '#6b7280', margin: '10px 0' }}>
+          Benar {benar} dari {Object.keys(jawaban).length} dijawab
+        </div>
+      )}
+
+      {daftar.map((soal, i) => {
+        const dipilih = jawaban[soal.id]
+        return (
+          <div key={soal.id} className="kartu">
+            <div style={{ fontWeight: 600, marginBottom: 10 }}>{i + 1}. {soal.soal}</div>
+            {soal.opsi.map((o, idx) => {
+              let kelas = 'opsi'
+              if (dipilih !== undefined) {
+                if (idx === soal.jawaban) kelas += ' benar'
+                else if (idx === dipilih) kelas += ' salah'
+              }
+              return (
+                <button key={idx} className={kelas} onClick={() => pilih(soal, idx)} disabled={dipilih !== undefined}>
+                  {o}
+                </button>
+              )
+            })}
+            {dipilih !== undefined && (
+              <div style={{ fontSize: 13, color: '#374151', marginTop: 8 }}>{soal.pembahasan}</div>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }
